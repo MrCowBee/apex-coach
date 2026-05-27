@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
+<title>Apex Coach — Kyle Byram</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#080812;--card:#0e0e1e;--card2:#14142a;--mid:#1e1e38;--g:#c8f560;--g2:#7adb28;--red:#ff5566;--amb:#ffa040;--blue:#4488ff;--teal:#40ccbb;--pink:#ff6688;--purple:#aa66ff;--tx:#e0e0f0;--dim:#6060a0}
+body{background:var(--bg);color:var(--tx);font-family:system-ui,sans-serif;display:flex;height:100vh;overflow:hidden}
+.sb{width:186px;background:var(--card);border-right:1px solid var(--mid);display:flex;flex-direction:column;flex-shrink:0}
+.logo{padding:14px;border-bottom:1px solid var(--mid)}
+.li{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.lic{width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,var(--g),var(--g2));display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.lt{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:900;color:var(--g);letter-spacing:2px}
+.ls{font-size:8px;color:var(--dim);letter-spacing:1px}
+.up{background:var(--mid);border-radius:6px;padding:5px 9px;margin-top:6px}
+nav{flex:1;padding:7px 5px;overflow-y:auto;display:flex;flex-direction:column;gap:1px}
+.nb{display:flex;align-items:center;gap:7px;padding:7px 9px;border-radius:7px;border:none;border-left:2px solid transparent;cursor:pointer;text-align:left;background:transparent;color:var(--dim);width:100%;font-size:11px;font-family:inherit;transition:all .15s}
+.nb:hover{background:rgba(200,245,96,.07);color:var(--g)}
+.nb.on{background:rgba(200,245,96,.1);color:var(--g);border-left-color:var(--g);font-weight:600}
+.sc-box{padding:10px 12px 14px;border-top:1px solid var(--mid)}
+.sc-l{font-size:8px;color:var(--dim);font-family:monospace;letter-spacing:1px;margin-bottom:4px}
+.sc-r{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.sc-n{font-size:24px;font-weight:900;font-family:'Barlow Condensed',sans-serif;color:var(--g)}
+.sbar{height:3px;background:var(--mid);border-radius:2px}
+.sf{height:3px;width:72%;background:linear-gradient(90deg,var(--g2),var(--g));border-radius:2px}
+.mwrap{flex:1;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.topbar{display:none;position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--mid);padding:9px 14px;align-items:center;justify-content:space-between}
+.main{flex:1;overflow-y:auto;padding:22px 26px 40px}
+.botbar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:50;background:var(--card);border-top:1px solid var(--mid);overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+.bb{display:inline-flex;flex-direction:column;align-items:center;gap:2px;padding:6px 10px 4px;border:none;background:none;cursor:pointer;min-width:60px}
+.bb-i{font-size:15px}.bb-l{font-size:8px;font-family:monospace;color:var(--dim)}
+.bb-bar{width:16px;height:2px;background:var(--g);border-radius:2px;display:none}
+.bb.on .bb-bar{display:block}.bb.on .bb-l{color:var(--g)}
+/* Section header */
+.sh{margin-bottom:18px}
+.sh h2{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;color:var(--g);letter-spacing:1px}
+.sh-s{font-size:9px;color:var(--dim);font-family:monospace;margin-top:2px}
+.sh-l{height:2px;background:linear-gradient(90deg,var(--g),transparent);margin-top:8px;border-radius:2px}
+/* Grids */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:11px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:11px}
+/* Stat card */
+.sc2{background:var(--card);border:1px solid var(--mid);border-radius:12px;padding:13px 15px}
+.scl{font-size:9px;color:var(--dim);letter-spacing:1.5px;text-transform:uppercase;font-family:monospace;margin-bottom:4px}
+.scv{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;line-height:1}
+.scs{font-size:9px;color:var(--dim);margin-top:2px;font-family:monospace}
+.sct{font-size:10px;margin-top:4px;font-weight:600}
+/* Card */
+.card{background:var(--card);border:1px solid var(--mid);border-radius:13px;padding:13px;margin-bottom:11px}
+.ct{font-size:12px;font-weight:600;color:var(--g);margin-bottom:9px}
+/* Pill */
+.pill{display:inline-block;padding:2px 7px;border-radius:5px;font-size:9px;font-family:monospace;white-space:nowrap}
+/* Alerts */
+.aw{background:rgba(255,160,64,.1);border:1px solid rgba(255,160,64,.35);border-radius:9px;padding:9px 11px;margin-bottom:11px;font-size:11px;color:var(--amb);line-height:1.5}
+.ag{background:rgba(200,245,96,.08);border:1px solid rgba(200,245,96,.25);border-radius:9px;padding:9px 11px;margin-bottom:11px;font-size:11px;color:var(--g);line-height:1.5}
+/* Charts */
+.cw{position:relative;width:100%;height:170px}
+.cw-sm{position:relative;width:100%;height:130px}
+/* Clickable */
+.clk{cursor:pointer;transition:all .2s}
+.clk:hover{border-color:rgba(200,245,96,.4)!important;transform:translateY(-1px)}
+.ch{font-size:8px;color:var(--dim);font-family:monospace;margin-top:5px;opacity:.7}
+/* Health banner */
+.hb{background:linear-gradient(135deg,var(--card),var(--card2));border:1px solid rgba(200,245,96,.2);border-radius:14px;padding:14px;margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.hr2{width:56px;height:56px;border-radius:50%;background:conic-gradient(var(--g) 72%,var(--mid) 0);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hri{width:42px;height:42px;border-radius:50%;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center}
+/* Biomarker */
+.bmg{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.bmc{background:var(--card);border-radius:11px;padding:11px}
+.bmn{font-size:11px;font-weight:600;color:var(--tx);margin-bottom:2px}
+.bmv{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:900;line-height:1.1}
+.bbar{height:3px;background:var(--mid);border-radius:2px;margin:6px 0 4px}
+.bbf{height:3px;border-radius:2px}
+/* Program */
+.di{margin-bottom:6px}
+.dh{display:flex;align-items:center;gap:9px;padding:9px 11px;background:var(--card);border-radius:9px;cursor:pointer;user-select:none;border:1px solid transparent}
+.dh.open{border-radius:9px 9px 0 0}
+.dd{font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:900;width:32px;flex-shrink:0}
+.dil{flex:1}.dll{font-size:11px;font-weight:600;color:var(--tx)}.dlc{font-size:9px;color:var(--dim)}
+.dbody{background:var(--card2);border-radius:0 0 9px 9px;padding:7px 11px;display:none;flex-direction:column;gap:4px;border:1px solid transparent;border-top:none}
+.dbody.open{display:flex}
+.dex{display:flex;align-items:center;gap:6px;padding:4px 7px;background:var(--bg);border-radius:5px;cursor:pointer}
+.ddot{width:4px;height:4px;min-width:4px;border-radius:50%}
+/* Macros */
+.ms{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:11px}
+.msc{background:var(--card2);border-radius:9px;padding:9px;text-align:center}
+.msv{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:900}
+.msl{font-size:8px;color:var(--dim);font-family:monospace;margin-top:2px}
+.mr{margin-bottom:9px}
+.mrh{display:flex;justify-content:space-between;margin-bottom:3px}
+.mrl{font-size:10px;color:var(--dim);font-family:monospace}
+.mrv{font-size:11px;font-family:monospace;font-weight:700}
+.mbar{height:5px;background:var(--mid);border-radius:3px}
+.mbf{height:5px;border-radius:3px}
+/* Food log */
+.fli{background:var(--card2);border-radius:9px;padding:9px 11px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:flex-start;gap:9px}
+.fln{font-size:11px;font-weight:600;color:var(--tx)}
+.flm{font-size:9px;color:var(--dim);font-family:monospace;margin-top:2px}
+.fld{background:none;border:none;color:var(--dim);cursor:pointer;font-size:13px}
+.fld:hover{color:var(--red)}
+/* Forms */
+.form-box{background:var(--card);border:1px solid var(--mid);border-radius:13px;padding:13px;margin-bottom:11px}
+.fg5{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:6px;align-items:end;margin-bottom:7px}
+.fg4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:6px}
+.fg3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px;margin-bottom:6px}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
+.flab{font-size:8px;color:var(--dim);font-family:monospace;margin-bottom:4px;letter-spacing:1px;display:block}
+input,select,textarea{width:100%;background:var(--card2);border:1px solid var(--mid);border-radius:8px;padding:7px 10px;color:var(--tx);font-family:monospace;font-size:11px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:rgba(200,245,96,.4)}
+select option{background:var(--card2)}
+textarea{font-family:inherit;font-size:12px;line-height:1.6;resize:vertical}
+.abn{background:rgba(200,245,96,.12);border:1px solid rgba(200,245,96,.25);color:var(--g);border-radius:7px;padding:7px 13px;cursor:pointer;font-size:11px;font-weight:600;font-family:inherit}
+.abn:hover{background:rgba(200,245,96,.22)}
+.sbtn{margin-top:8px;width:100%;background:linear-gradient(135deg,var(--g),var(--g2));color:#050510;border:none;border-radius:8px;padding:10px;font-weight:700;font-size:13px;cursor:pointer;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px}
+/* Workout log */
+.wli{background:var(--card2);border-radius:9px;padding:9px 11px;margin-bottom:6px}
+.wls{font-size:10px;font-weight:600;color:var(--g);margin-bottom:5px}
+.wle{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--mid);font-size:9px}
+.wle:last-child{border-bottom:none}
+.wlen{color:var(--tx);font-weight:600;font-size:10px}
+.wles{color:var(--dim);font-family:monospace;text-align:right;line-height:1.7}
+/* Macro history */
+.mhr{display:grid;grid-template-columns:80px 1fr 1fr 1fr 1fr 50px;gap:8px;padding:8px 10px;border-radius:8px;margin-bottom:4px;align-items:center;font-size:10px;font-family:monospace}
+.mhr.hd{color:var(--dim);font-size:9px;letter-spacing:1px}
+.mhr.dt{background:var(--card2);cursor:pointer}
+.mhr.dt:hover{background:var(--mid)}
+.gdot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-family:'Barlow Condensed',sans-serif}
+/* Report card */
+.rc{background:linear-gradient(135deg,var(--card),var(--card2));border:1px solid var(--mid);border-radius:14px;padding:16px;margin-bottom:11px;cursor:pointer}
+.grd{font-family:'Barlow Condensed',sans-serif;font-size:48px;font-weight:900;line-height:1}
+.grow{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.gcats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.gcat{background:var(--card2);border-radius:8px;padding:8px;text-align:center}
+.gcv{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900}
+.gcl{font-size:8px;color:var(--dim);font-family:monospace;margin-top:2px}
+/* RX */
+.rxc{background:var(--card);border-radius:13px;padding:13px;margin-bottom:11px}
+.rxh{display:flex;align-items:center;gap:8px;margin-bottom:11px}
+.rxi{width:36px;height:36px;min-width:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px}
+.rxn{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:900;letter-spacing:1px;line-height:1}
+.rxs{font-size:9px;color:var(--dim);font-family:monospace;margin-top:2px}
+.rxf{margin-bottom:6px;padding:8px 10px;background:var(--card2);border-radius:7px}
+.rxfk{font-size:8px;font-family:monospace;margin-bottom:2px;letter-spacing:1px;color:var(--dim)}
+.rxfv{font-size:10px;color:var(--tx);line-height:1.5}
+.rxf.w{border:1px solid rgba(255,85,102,.35)}.rxf.w .rxfk{color:var(--red)}.rxf.w .rxfv{color:var(--red)}
+/* Tables */
+.ht{width:100%;border-collapse:collapse;font-size:9px}
+.ht th{padding:5px 8px;background:var(--mid);color:var(--g);font-family:monospace;text-align:left;white-space:nowrap;font-size:8px}
+.ht td{padding:6px 8px;border-bottom:1px solid var(--mid);white-space:nowrap;font-family:monospace}
+.ht tr:nth-child(even) td{background:var(--card2)}
+/* Supplements */
+.si{padding:9px;background:var(--card2);border-radius:9px;margin-bottom:6px;cursor:pointer;border:1px solid transparent}
+.si:hover{background:var(--mid)}
+.sh2{display:flex;justify-content:space-between;align-items:flex-start;gap:5px;margin-bottom:3px}
+.sn{font-size:11px;font-weight:600;color:var(--tx)}
+.sm{font-size:9px;color:var(--dim)}
+/* Targets */
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.tc{background:var(--card2);border-radius:9px;padding:9px}
+.tl{font-size:8px;color:var(--dim);font-family:monospace;margin-bottom:3px}
+.tn{font-size:11px;font-weight:600;color:var(--tx);margin-bottom:5px}
+.tr2{display:flex;justify-content:space-between;margin-bottom:2px}
+/* Toggle */
+.tgl{display:flex;gap:6px;margin-bottom:11px}
+.tglb{flex:1;padding:8px;border-radius:8px;border:1px solid var(--mid);background:var(--card2);color:var(--dim);cursor:pointer;font-size:11px;font-weight:600;font-family:inherit}
+.tglb.on{border-color:var(--g);background:rgba(200,245,96,.1);color:var(--g)}
+/* Journal */
+.je{background:var(--card);border:1px solid var(--mid);border-radius:11px;padding:11px;margin-bottom:8px}
+.jm{display:flex;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap}
+.eg{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:11px}
+.eb{width:28px;height:28px;border-radius:6px;border:1px solid var(--mid);background:var(--card2);color:var(--dim);cursor:pointer;font-size:11px;font-family:monospace;flex-shrink:0}
+.eb.on{border-color:var(--g);background:rgba(200,245,96,.15);color:var(--g)}
+/* Sync */
+.synrow{display:flex;align-items:center;margin-bottom:11px;gap:8px}
+.synbtn{background:rgba(200,245,96,.1);border:1px solid rgba(200,245,96,.25);color:var(--g);border-radius:7px;padding:5px 11px;cursor:pointer;font-size:10px;font-family:monospace}
+.synbtn:hover{background:rgba(200,245,96,.2)}
+/* Protocol tools */
+.ptg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.pts{background:var(--card2);border-radius:9px;padding:10px;text-align:center}
+.ptv{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900}
+.ptl{font-size:8px;color:var(--dim);font-family:monospace;margin-top:2px}
+/* Modal */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)}
+.ov.hid{display:none}
+.mod{background:var(--card);border:1px solid var(--mid);border-radius:18px;width:100%;max-width:580px;max-height:85vh;overflow-y:auto}
+.mhd{padding:18px 20px 14px;border-bottom:1px solid var(--mid);display:flex;align-items:flex-start;gap:12px;position:sticky;top:0;background:var(--card);z-index:1;border-radius:18px 18px 0 0}
+.mic{font-size:24px;flex-shrink:0;margin-top:2px}
+.mti{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900;color:var(--g);letter-spacing:1px;line-height:1}
+.msu{font-size:10px;color:var(--dim);font-family:monospace;margin-top:3px}
+.mcl{margin-left:auto;background:var(--mid);border:none;color:var(--dim);cursor:pointer;font-size:16px;width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mcl:hover{background:rgba(255,85,102,.2);color:var(--red)}
+.mbd{padding:16px 20px 20px}
+.msec{margin-bottom:14px}
+.mst{font-size:9px;color:var(--g);font-family:monospace;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:7px;padding-bottom:4px;border-bottom:1px solid var(--mid)}
+.mf{padding:8px 11px;background:var(--card2);border-radius:8px;margin-bottom:6px}
+.mfk{font-size:8px;color:var(--dim);font-family:monospace;letter-spacing:1px;margin-bottom:2px}
+.mfv{font-size:11px;color:var(--tx);line-height:1.5}
+.mf.g .mfk{color:var(--g)}.mf.g .mfv{color:var(--g)}
+.mf.w .mfk{color:var(--amb)}
+.mf.r .mfk{color:var(--red)}.mf.r .mfv{color:var(--red)}
+.mscr{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--card2);border-radius:10px;margin-bottom:10px}
+.srng{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:900}
+.empty{color:var(--dim);font-size:10px;text-align:center;padding:16px}
+/* Research cards */
+.rcard{background:var(--card);border:1px solid var(--mid);border-radius:13px;padding:13px;margin-bottom:9px;cursor:pointer;transition:all .2s}
+.rcard:hover{border-color:rgba(200,245,96,.4);transform:translateY(-1px)}
+/* Mobile */
+@media(max-width:768px){
+  .sb{display:none}
+  .g4{grid-template-columns:1fr 1fr}
+  .bmg{grid-template-columns:1fr}
+  .fg5{grid-template-columns:1fr 1fr}
+  .gcats{grid-template-columns:1fr 1fr}
+  .ptg{grid-template-columns:1fr 1fr}
+  body{flex-direction:column}
+  .topbar{display:flex!important}
+  .botbar{display:flex!important}
+  .main{padding:12px 12px 100px}
+  .mhr{grid-template-columns:60px 1fr 1fr 1fr 1fr 36px;font-size:9px}
+  .tg{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="sb">
+  <div class="logo">
+    <div class="li"><div class="lic">⚡</div><div><div class="lt">APEX COACH</div><div class="ls">PERFORMANCE PORTAL</div></div></div>
+    <div class="up"><div style="font-size:8px;color:var(--dim);font-family:monospace">KYLE BYRAM</div><div style="font-size:10px;color:var(--tx);font-family:monospace">Week 7 · Deload</div></div>
+  </div>
+  <nav id="snav"></nav>
+  <div class="sc-box">
+    <div class="sc-l">HUME HEALTH SCORE</div>
+    <div class="sc-r"><div class="sc-n">720</div><div><div style="font-size:10px;color:var(--g);font-weight:600">HIGH</div><div style="font-size:9px;color:var(--dim);font-family:monospace">May 2026</div></div></div>
+    <div class="sbar"><div class="sf"></div></div>
+  </div>
+</div>
+<div class="mwrap">
+  <div class="topbar" id="topbar">
+    <div style="display:flex;align-items:center;gap:8px"><div class="lic">⚡</div><span class="lt">APEX COACH</span></div>
+    <span style="font-size:10px;color:var(--dim);font-family:monospace">Kyle · Wk 7</span>
+  </div>
+  <div class="main" id="mc"></div>
+  <div class="botbar" id="botbar"></div>
+</div>
+<div class="ov hid" id="ov" onclick="closeOv(event)">
+  <div class="mod">
+    <div class="mhd">
+      <span class="mic" id="mic">📊</span>
+      <div><div class="mti" id="mti"></div><div class="msu" id="msu"></div></div>
+      <button class="mcl" onclick="closeM()">✕</button>
+    </div>
+    <div class="mbd" id="mbd"></div>
+  </div>
+</div>
+<script>
+// ── CHART LOADER ──────────────────────────────────────
+window._chartReady=false;
+function loadChartJS(cb){
+  if(window.Chart){window._chartReady=true;cb();return;}
+  var s=document.createElement('script');
+  s.src='https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js';
+  s.onload=function(){window._chartReady=true;cb()};
+  s.onerror=function(){window._chartReady=false};
+  document.head.appendChild(s);
+}
+// ── CONFIG ────────────────────────────────────────────
+var AK='AIzaSyCC-5I69p1riaTRrul2EQlos6ybl5V1FSo';
+var SH={wo:'1TnDyMKi7KNFMnEuvWsHsqF1JoCjz0dV9cRd_pWSD47s',fl:'1aHDKZJFywCNc8AaU7mGoxpwGCBOBK0vIEkfdstTXw0E',ml:'1C9mligwA3iFW-7rvjzgVLuecBKImDcKYdmYUS2G5vVA'};
+
+// ── NAV ───────────────────────────────────────────────
+var NAV=[
+  {id:'dash',i:'⚡',l:'Dashboard'},
+  {id:'reports',i:'📈',l:'Reports'},
+  {id:'body',i:'📊',l:'Body Comp'},
+  {id:'blood',i:'🩸',l:'Blood Work'},
+  {id:'food',i:'🍽️',l:'Nutrition'},
+  {id:'workout',i:'🏋️',l:'Workout Log'},
+  {id:'program',i:'📋',l:'Program'},
+  {id:'peptides',i:'💉',l:'Peptides & Rx'},
+  {id:'research',i:'🔬',l:'Research Library'},
+  {id:'supps',i:'💊',l:'Supp Quality'},
+  {id:'journal',i:'📓',l:'Journal'}
+];
+
+// ── STATIC DATA ───────────────────────────────────────
+var WD={lb:['3/20','3/30','4/8','4/10','4/20','4/24','5/1','5/8','5/15'],vl:[226.1,224.8,222.5,221.4,222,218,217,216.4,217]};
+var MD={lb:['3/20','3/30','4/8','4/24','5/1','5/8','5/15'],w:[41.5,40.5,40.5,40,39.5,39.5,39.5],a:[13.5,13.5,13.75,14,14,14,14]};
+
+var BM=[
+  {n:'Vitamin D',v:25.7,u:'ng/mL',lo:55,hi:80,s:'red',ic:'☀️',note:'Deficient. D3 5,000 IU since May 3. K2 MK-7 urgently needed.',
+   why:'Critical for testosterone, muscle protein synthesis, immune function.',
+   yours:'25.7 ng/mL is severely deficient — less than half the 55 ng/mL minimum. Top factor limiting results.',
+   fix:'D3 5,000 IU started May 3. Add K2 MK-7 (100-200mcg MK-7 form) immediately.',
+   time:'Retest August 2026. May need 6,000-7,000 IU to fully correct.',
+   inter:'Take D3 with fattest meal. K2 MK-7 directs calcium to bones — essential at this dose.'},
+  {n:'Estrogen',v:42.6,u:'pg/mL',lo:20,hi:30,s:'amber',ic:'⚖️',note:'Elevated. Normalizes as body fat drops.',
+   why:'High estrogen causes water retention, fat storage, reduces testosterone effectiveness.',
+   yours:'42.6 pg/mL — 42% above max. Fat tissue converting T to estrogen.',
+   fix:'No medication. Drops as BF falls from 22.1% toward 18-19%. DIM 200mg/day can assist.',
+   time:'Normalize at 18-20% BF — ~60-90 days at current pace.',
+   inter:'Enclomiphene increases aromatization — elevated estrogen is a known side effect.'},
+  {n:'hs-CRP',v:1.30,u:'mg/L',lo:0,hi:1.0,s:'amber',ic:'🔥',note:'Systemic inflammation. Omega-3 EPA+DHA urgently needed.',
+   why:'Elevated CRP blunts muscle protein synthesis and impairs recovery.',
+   yours:'1.30 mg/L — 30% above target. Caffeine reduction now underway.',
+   fix:'Add Omega-3 EPA+DHA 3-4g/day immediately. Continue caffeine reduction.',
+   time:'Normalize within 6-8 weeks of Omega-3. Retest August 2026.',
+   inter:'Pre-workout ashwagandha is mildly anti-inflammatory. Omega-3 EPA is the key fix.'},
+  {n:'Free T3',v:3.08,u:'pg/mL',lo:3.4,hi:4.4,s:'amber',ic:'🦋',note:'Suppressed. Improving as caffeine drops.',
+   why:'Active thyroid hormone regulating metabolic rate, energy, and recovery.',
+   yours:'3.08 pg/mL — 9% below minimum. TSH normal — conversion impaired, not gland.',
+   fix:'Calories to 2,200-2,400. Caffeine drop from 600mg to ~200mg now underway.',
+   time:'Normalize within 4-6 weeks. No medication needed.',
+   inter:'Pre-workout caffeine 200mg vs previous 600mg — major improvement already.'},
+  {n:'Total T',v:791,u:'ng/dL',lo:700,hi:1100,s:'green',ic:'💪',note:'Optimal. Enclomiphene finishing ~May 20.',
+   why:'Drives muscle protein synthesis, fat oxidation, motivation, libido.',
+   yours:'791 ng/dL — in performance range. Enclomiphene finishing. Natural T will reset in June panel.',
+   fix:'Monitor June Rythm panel for natural baseline.',
+   time:'June: transition. July: stable natural baseline.',
+   inter:'Vitamin D correction may push T higher. Fat loss reduces aromatization.'},
+  {n:'Free T',v:162.68,u:'pg/mL',lo:120,hi:180,s:'green',ic:'🎯',note:'Optimal. SHBG 37.6 is ideal.',
+   why:'Biologically active testosterone fraction that enters cells and drives results.',
+   yours:'162.68 pg/mL — well within range. SHBG 37.6 is optimal.',
+   fix:'No action needed.',
+   time:'Watch June and July panels post-enclomiphene.',
+   inter:'SHBG regulated by body weight and lifestyle.'},
+  {n:'TSH',v:1.37,u:'uIU/mL',lo:0.5,hi:2.5,s:'green',ic:'🦋',note:'Excellent. Thyroid gland is healthy.',
+   why:'TSH tells thyroid how hard to work. Normal TSH + low Free T3 = conversion problem.',
+   yours:'1.37 uIU/mL — excellent. Thyroid gland is healthy.',
+   fix:'No action. Focus on Free T3 via calories and caffeine.',
+   time:'Monitor August panel.',
+   inter:'Free T3 issue is lifestyle-driven, not thyroid disease.'},
+  {n:'Trig/HDL',v:1.03,u:'ratio',lo:0,hi:1.25,s:'green',ic:'❤️',note:'Excellent insulin sensitivity.',
+   why:'Best predictor of insulin sensitivity. Low ratio = efficient fuel burning.',
+   yours:'1.03 — excellent. Strong insulin sensitivity supports recomposition.',
+   fix:'No action needed.',
+   time:'Improves further as body fat drops.',
+   inter:'TC 167, LDL 96, HDL 58.8 — excellent cardiovascular baseline.'}
+];
+
+var SUPP=[
+  {n:'Creatine Monohydrate',m:'Naked Nutrition · 5g/day · Any time',s:'active',ic:'💪',st:'Pre-May 2026',
+   mec:'Increases phosphocreatine stores → faster ATP → more reps → direct progressive overload.',
+   ev:'Most researched supplement. NSF certified. 5-15% consistent strength improvement.',
+   yo:'Full saturation at 5g/day. The +0.6 lb uptick May 15 is partially creatine water — lean mass on Hume.',
+   sf:'No safety concerns. Long-term use is safe.',
+   nt:'Creatine water retention shows as lean mass on Hume scan, not fat.'},
+  {n:'Vitamin D3',m:'NOW Foods · 5,000 IU · With fattiest meal',s:'active',ic:'☀️',st:'May 3, 2026',
+   mec:'Acts as a hormone — binds to receptors in muscle, immune cells, testes. Upregulates testosterone.',
+   ev:'D3 is 87% more effective than D2. Every 1,000 IU raises serum ~5-10 ng/mL over 8-10 weeks.',
+   yo:'Starting at 25.7 ng/mL. Expect 45-55 ng/mL by August.',
+   sf:'MUST pair with K2 MK-7 (100-200mcg) at this dose to prevent arterial calcium.',
+   nt:'NOW Foods olive oil softgel — optimal form and absorption.'},
+  {n:'Magnesium Bisglycinate',m:'210mg (3 caps) · Pre-bed · 30-60 min',s:'active',ic:'🌙',st:'Pre-May 2026',
+   mec:'Cofactor in 300+ reactions. Bisglycinate crosses blood-brain barrier, promotes GABA — sleep improvement.',
+   ev:'60-70% of adults deficient. Bisglycinate has 3-4x better absorption than oxide.',
+   yo:'210mg is solid therapeutic dose. Pre-bed timing is optimal. ~260mg total with pre-workout.',
+   sf:'Safe. Well within tolerable range.',
+   nt:'Magnesium oxide (cheap supplements) has <4% absorption. Bisglycinate ~40%.'},
+  {n:'Gut/Prebiotic Blend',m:'Naked Nutrition · 1 scoop · Any time',s:'active',ic:'🦠',st:'May 2026',
+   mec:'Prebiotic fibers feed beneficial gut bacteria. Glutamine maintains intestinal barrier.',
+   ev:'Gut health directly impacts CRP and systemic inflammation.',
+   yo:'Mild initial bloating should be resolved by now.',
+   sf:'No safety concerns. Spore-forming probiotic survives stomach acid.',
+   nt:'Take separate from medications when possible.'},
+  {n:'Alpha Pro Pre-Workout',m:'1 scoop · Training days only · 20-30 min pre',s:'active',ic:'⚡',st:'May 12, 2026',
+   mec:'200mg caffeine, 6,000mg L-Citrulline, 2,500mg Beta Alanine, 400mg Ashwagandha, 12mg Zinc.',
+   ev:'L-Citrulline at 6,000mg above clinical minimum. Ashwagandha in effective range.',
+   yo:'Replaced 600mg/day caffeine habit. Now ~200mg on training days. Free T3 + RHR improving.',
+   sf:'Training days only. Do not take within 6 hours of bed.',
+   nt:'Beta Alanine tingling is harmless. Training days only (Mon/Tue/Thu/Fri).'},
+  {n:'Zinc Gluconate',m:'Nature Made · 30mg · With dinner',s:'active',ic:'⚡',st:'May 14, 2026',
+   mec:'Essential for testosterone synthesis and mild aromatase inhibition.',
+   ev:'Zinc deficiency directly reduces testosterone. USP verified. Gluconate = good bioavailability.',
+   yo:'Training days: 15mg (half tab) + 12mg pre-workout = 27mg. Rest days: 30mg (full tab).',
+   sf:'Under 40mg/day ceiling. Above 40mg interferes with copper absorption.',
+   nt:'With dinner, away from D3 and calcium.'},
+  {n:'K2 MK-7',m:'NOT PURCHASED · 100-200mcg · With D3',s:'missing',ic:'🦴',st:'Not started — URGENT',
+   mec:'Activates Matrix Gla Protein — prevents calcium depositing in arteries, directs it to bones.',
+   ev:'Long-term high-dose D3 without K2 linked to arterial calcification. MK-7 has longer half-life than MK-4.',
+   yo:'Taking 5,000 IU D3 since May 3 without K2. Buy immediately. MK-7 form only.',
+   sf:'Essential safety supplement at this D3 dose.',
+   nt:'Look for MK-7 (menaquinone-7) — not MK-4. Life Extension, Jarrow, Thorne. ~$10-15/mo.'},
+  {n:'Omega-3 EPA+DHA',m:'NOT PURCHASED · 3-4g/day · With meal',s:'missing',ic:'🐟',st:'Not started — URGENT',
+   mec:'EPA reduces inflammatory cytokines — directly addresses elevated hs-CRP.',
+   ev:'3-4g EPA+DHA reduces CRP 20-40% over 8-12 weeks. Strongest evidence base for inflammation.',
+   yo:'CRP 1.30 mg/L (target <1.0). Single most impactful purchase you can make right now.',
+   sf:'Check label for EPA+DHA content — not total fish oil.',
+   nt:'Brands: Carlson, Nordic Naturals, Thorne. Triglyceride form absorbs best.'}
+];
+
+var RD=[
+  {ic:'💉',n:'Retatrutide',tag:'ON PROTOCOL',tc:'#40ccbb',ev:'★★★★☆',fd:'No — Phase 3 (TRIUMPH)',hl:'~6 days',gl:'Fat loss, body recomp',
+   su:'First-in-class GLP-1/GIP/Glucagon triple agonist. Most potent weight loss compound in clinical history. Phase 3: 20-24% body weight reduction at 68 weeks.',
+   ky:'Your current protocol. Last dose May 11. Enclomiphene finishing ~May 20 — monitor June/July Rythm panels.',
+   st:[{t:'NEJM Phase 2 (2023)',u:'https://pubmed.ncbi.nlm.nih.gov/37357758/',r:'17.5-24.2% body weight reduction at 48 weeks vs placebo'},
+       {t:'TRIUMPH-4 Phase 3 (Dec 2025)',u:'https://investor.lilly.com',r:'-20 to -23.7% body weight at 68 weeks. Reduced hsCRP, triglycerides, BP.'},
+       {t:'Body Comp Substudy (2025)',u:'https://pubmed.ncbi.nlm.nih.gov/40609566/',r:'DEXA: preferential fat loss, lean mass preserved'}],
+   sf:'GI effects primarily during titration. Class effect pancreatitis risk.',pr:'ON PROTOCOL ✅'},
+  {ic:'🏥',n:'Tesamorelin',tag:'FDA APPROVED*',tc:'#c8f560',ev:'★★★★★',fd:'YES — Egrifta (off-label)',hl:'~26-38 min',gl:'Visceral fat reduction',
+   su:'Only FDA-approved peptide for visceral fat. Synthetic GHRH analog stimulating pulsatile GH release. Strong RCT evidence for selective VAT reduction.',
+   ky:'Directly addresses visceral fat index 10 (target 7-8) and waist plateau. Most evidence-backed next peptide. Discuss with Dr. Cole.',
+   st:[{t:'Meta-Analysis 5 RCTs (2026)',u:'https://www.sciencedirect.com/science/article/abs/pii/S1871403X26000025',r:'VAT reduction MD=-27.71 cm² (P<0.001). Trunk fat -1.18kg.'},
+       {t:'Phase 3 FDA Trials (2010-2012)',u:'https://pubmed.ncbi.nlm.nih.gov/25038357/',r:'15% VAT reduction at 26 weeks'},
+       {t:'Liver Fat RCT — JAMA',u:'https://pubmed.ncbi.nlm.nih.gov/25038357/',r:'VAT -34 cm² vs +8 cm² placebo'}],
+   sf:'Arthralgia, mild edema. IGF-1 monitoring required.',pr:'HIGH — discuss with Dr. Cole'},
+  {ic:'🔧',n:'KLOW Blend',tag:'4-PEPTIDE BLEND',tc:'#aa66ff',ev:'★★★☆☆',fd:'No — research only',hl:'BPC-157: ~30min / TB-500: ~2hr',gl:'Tissue repair, inflammation',
+   su:'BPC-157 + TB-500 + KPV + GHK-Cu. 80mg blend. No trials on combination — evidence from individual components.',
+   ky:'IT band flag May 12, CRP reduction, connective tissue quality ahead of barbell transition.',
+   st:[{t:'BPC-157 Tendon (2011)',u:'https://pubmed.ncbi.nlm.nih.gov/',r:'Tendon fibroblast outgrowth and migration promoted'},
+       {t:'TB-500 Cardiac (2016)',u:'https://pubmed.ncbi.nlm.nih.gov/',r:'>50% improvement in LV function post-MI'},
+       {t:'KLOW Protocol Database',u:'https://peptide-db.com/guides/klow-peptide-protocol',r:'Comprehensive component evidence and dosing'}],
+   sf:'GHK-Cu copper risk long-term. Cycle 4-6 weeks on, 2-4 weeks off.',pr:'HIGH — IT band, CRP, barbell prep'},
+  {ic:'⚡',n:'MOTS-C',tag:'MITOCHONDRIAL',tc:'#ffa040',ev:'★★★☆☆',fd:'No — first trials',hl:'Short (minutes-hours)',gl:'Metabolism, longevity',
+   su:'First mitochondrial-encoded peptide in clinical trials. Activates AMPK. Enhances glucose uptake in skeletal muscle. Declines with age.',
+   ky:'Post-Retatrutide metabolic support. Amplifies AMPK from training. Strong longevity angle for Apex Coach.',
+   st:[{t:'Discovery — Cell Metabolism (2015)',u:'https://pubmed.ncbi.nlm.nih.gov/25738459/',r:'Promotes metabolic homeostasis via AMPK'},
+       {t:'Frontiers Physiology (2025)',u:'https://pmc.ncbi.nlm.nih.gov/articles/PMC12257629/',r:'Delayed weight gain, restored mitochondrial respiration'},
+       {t:'Meta-Analysis (2024)',u:'https://pmc.ncbi.nlm.nih.gov/articles/PMC11331736/',r:'Inverse correlation with obesity, T2DM confirmed'}],
+   sf:'No significant adverse effects. Endogenous peptide.',pr:'MEDIUM — post-Retatrutide'},
+  {ic:'🧠',n:'Semax',tag:'RUSSIAN APPROVED',tc:'#4488ff',ev:'★★★☆☆',fd:'No — research in USA',hl:'Minutes (effects persist hours)',gl:'Cognitive, BDNF',
+   su:'Synthetic ACTH fragment approved in Russia. Triples hippocampal BDNF-mRNA after single intranasal dose. Non-stimulating.',
+   ky:'Focus during sleep-disrupted period. BDNF amplifies training adaptations. Stack with Selank.',
+   st:[{t:'BDNF Mechanism (replicated)',u:'https://medsbase.com/semax-peptide-nootropic-guide/',r:'3x BDNF-mRNA increase after single intranasal dose'},
+       {t:"Alzheimer's Model (2025)",u:'https://pubmed.ncbi.nlm.nih.gov/',r:'Improved cognitive function in transgenic mice'},
+       {t:'Stroke — Russian Phase 2/3',u:'https://www.peptides.fyi/selank-semax-nootropic-peptides-russian-research/',r:'Improved cognitive outcomes post-stroke'}],
+   sf:'Mild headache (transient), nasal irritation. No addiction.',pr:'MEDIUM — cognitive stack'},
+  {ic:'😌',n:'Selank',tag:'RUSSIAN APPROVED',tc:'#4488ff',ev:'★★★☆☆',fd:'No — research in USA',hl:'Minutes (effects persist)',gl:'Anxiety, stress resilience',
+   su:'Synthetic tuftsin analog approved in Russia. Modulates GABA. Anxiolytic WITHOUT sedation. No addiction potential.',
+   ky:'Stress resilience during newborn period. Pairs with Semax: BDNF/focus + GABA/calm.',
+   st:[{t:'Anxiety-Asthenic Disorders (2008)',u:'https://www.peptides.org/selank/',r:'Immunomodulatory effects confirmed clinically'},
+       {t:'GABAergic Gene Expression (2016)',u:'https://pubmed.ncbi.nlm.nih.gov/',r:'Affects GABAergic neurotransmission expression'},
+       {t:'Memory Protection (2019)',u:'https://pubmed.ncbi.nlm.nih.gov/',r:'Protects against memory impairment via BDNF'}],
+   sf:'Mild headache, occasional sedation at high doses. No withdrawal.',pr:'MEDIUM — stress stack'},
+  {ic:'📊',n:'TB-4 vs TB-500',tag:'COMPARISON',tc:'#40ccbb',ev:'★★★☆☆',fd:'No — research only',hl:'Both ~2 hours',gl:'Tissue repair, injury recovery',
+   su:'TB-4 and TB-500 are NOT the same. TB-4 is the full 43-amino-acid naturally occurring protein. TB-500 is a synthetic 7-amino-acid fragment (residues 17-23) of TB-4 — the actin-binding domain only. They share the same core healing mechanism but TB-4 has broader biological activity.',
+   ky:'TB-500 (in KLOW blend) is the right choice for your IT band, barbell transition connective tissue, and CRP reduction. Full TB-4 would add broader systemic effects but at higher cost — not needed for your current Phase 1 goals.',
+   st:[{t:'PSI Comparison (2026)',u:'https://peptidescienceinstitute.org/comparisons/tb-500-vs-thymosin-beta-4/',r:'TB-500 shares core actin mechanism with TB-4 but lacks N-terminal domain and broader genomic modulation'},
+       {t:'Wolverine Stack Guide — PepPal (2026)',u:'https://www.peppal.app/blog/how-do-you-get-wolverine-stack',r:'BPC-157 + TB-500 synergy: complementary mechanisms cover local repair (BPC-157) + systemic mobilization (TB-500)'},
+       {t:'BPC-157 Systematic Review — Am J Sports Med (2025)',u:'https://pubmed.ncbi.nlm.nih.gov/39861766/',r:'36 studies 1993-2024 identified. 35 preclinical. Synergy with TB-500 well-documented in animal models.'}],
+   sf:'No human trials on combination directly. Preclinical and veterinary evidence only. Both are research-grade — not FDA approved.',
+   pr:'HIGH — TB-500 in KLOW blend, Phase 1 Week 8'},
+  {ic:'🛡️',n:'Glutathione / NAC',tag:'MASTER ANTIOXIDANT',tc:'#c8f560',ev:'★★★★☆',fd:'GRAS — OTC supplement',hl:'NAC: 6-12hr / Liposomal GSH: ~4hr',gl:'Oxidative stress, inflammation, longevity',
+   su:'Glutathione is the body\'s master antioxidant — a tripeptide that sits at the center of the entire oxidative defense network. Unlike other antioxidants it is regenerated after use and recycles vitamins C and E back to active forms. Natural production declines ~10% per decade after 20. At 35 the decline is measurable. NAC (N-Acetylcysteine) is the preferred supplementation approach — your body converts it to glutathione intracellularly, more efficiently than most direct oral glutathione supplements.',
+   ky:'Directly relevant to your protocol: hs-CRP reduction (complementary to Omega-3 via different pathway), new peptide stack oxidative load (IGF-1/CJC/MOTS-C increase metabolic activity and free radical production), Retatrutide oxidative adaptation, sleep deprivation depletion, and age-related decline at 35. Start NAC 600mg with dinner now.',
+   st:[{t:'Insulin Resistance Trial (2021)',u:'https://pubmed.ncbi.nlm.nih.gov/',r:'Oral glutathione improved insulin resistance in all male participants with obesity regardless of T2DM status'},
+       {t:'Oral Supplementation Review (Drugs.com, 2025)',u:'https://www.drugs.com/npp/glutathione.html',r:'NAC as precursor has demonstrated efficacy raising glutathione levels. Liposomal formulations show better effects than standard oral.'},
+       {t:'Exercise Recovery Research',u:'https://pubmed.ncbi.nlm.nih.gov/',r:'Glutathione supplementation reduces exercise-induced oxidative damage and supports faster recovery from high-volume training'}],
+   sf:'NAC: very well tolerated. Rare mild GI upset — take with food. No significant interactions with current protocol. Liposomal: generally well tolerated. Both can be taken continuously.',
+   pr:'ADD NOW — NAC 600mg with dinner. Cost ~$10-15/month.'},
+  {ic:'🧪',n:'Sodium Bicarbonate',tag:'GRAS — SAFE',tc:'#40ccbb',ev:'★★★★☆',fd:'GRAS — FDA Generally Recognized as Safe',hl:'60-90 min pre-workout',gl:'Performance buffer, fatigue delay',
+   su:'Baking soda acts as an extracellular buffer during high-intensity exercise. Increases blood bicarbonate concentration, drawing hydrogen ions out of muscle cells and delaying the acidification that causes fatigue. NOT about "pH balancing" — that\'s marketing. This is a specific mechanism for high-intensity efforts lasting 1-7 minutes.',
+   ky:'NOT yet relevant for your current strength-focused program. Introduce when conditioning circuits, barbell complexes, or interval training are programmed (Weeks 13-16+). Works synergistically with Beta-Alanine in your pre-workout — double buffering effect covering both intracellular and extracellular H+ simultaneously.',
+   st:[{t:'Meta-Analysis (Carr et al., 2011)',u:'https://pubmed.ncbi.nlm.nih.gov/',r:'~1.7% performance improvement for efforts lasting 1-7 minutes at high intensity'},
+       {t:'J Strength & Conditioning Research (2013)',u:'https://pubmed.ncbi.nlm.nih.gov/',r:'Significant improvement in repeated high-intensity cycling bouts'},
+       {t:'Int\'l J Sport Nutrition (2011)',u:'https://pubmed.ncbi.nlm.nih.gov/',r:'Benefit confirmed for swimming, running, rowing, combat sports at supramaximal intensity'}],
+   sf:'GI distress (nausea, bloating, diarrhea) is the main side effect. Start at 0.1g/kg and build up. Always take with food and plenty of water. Cost: ~$1-3/month — standard Arm & Hammer is identical to expensive sports products.',
+   pr:'FUTURE — Introduce Weeks 13-16+ when conditioning work is programmed'},
+  {ic:'📈',n:'CJC-1295',tag:'INVESTIGATIONAL',tc:'#6060a0',ev:'★★★☆☆',fd:'No — Phase 2 discontinued',hl:'With DAC: 6-8d / Without: 30min',gl:'GH stimulation, sleep',
+   su:'Synthetic GHRH analog — two forms. Phase 2 discontinued after subject death (unrelated per physician). Tesamorelin has stronger evidence.',
+   ky:'Deep sleep improvement relevant given newborn disruption. Consider after Tesamorelin/KLOW.',
+   st:[{t:'J Clin Endocrinol Metab (2006)',u:'https://pubmed.ncbi.nlm.nih.gov/17062658/',r:'Pulsatile GH persists. Sustained IGF-1.'},
+       {t:'Sleep Quality Research',u:'https://www.innerbody.com/cjc-1295-and-ipamorelin',r:'GHRH activity increases slow-wave deep sleep'},
+       {t:'ACL Recovery Pilot (2020)',u:'https://pubmed.ncbi.nlm.nih.gov/',r:'Preserved quadriceps strength post-surgery'}],
+   sf:'Water retention, joint pain. IGF-1 and glucose monitoring required.',pr:'LOW-MEDIUM — after Tesamorelin/KLOW'}
+];
+
+var PROG=[
+  {d:'MON',l:'Upper Push',c:'#c8f560',ex:[
+    {n:'DB Bench Press',s:'3',r:'10-12',cue:'Feel chest contract — not shoulders.',prog:'Start 45/hand. Aim 50/hand×12 all sets.'},
+    {n:'Incline DB Press',s:'3',r:'10-12',cue:'30-45° incline. Lead with chest.',prog:'Stay at 45/hand — hit 3×10+ clean first.'},
+    {n:'DB Shoulder Press',s:'3',r:'10-12',cue:'Neutral grip. No excessive arch.',prog:'Start 25/hand. Aim 3×12.'},
+    {n:'Cable Lateral Raise',s:'3',r:'15',cue:'Lead with elbow. No swinging.',prog:'Start 22.5/hand. Test 25 Set 1.'},
+    {n:'Tricep Rope Pushdown',s:'3',r:'12-15',cue:'Elbows pinned. Full extension.',prog:'Stay at 44 lbs. Hit 3×15 clean.'}]},
+  {d:'TUE',l:'Lower',c:'#4488ff',ex:[
+    {n:'Leg Press',s:'4',r:'10-12',cue:'Feet shoulder-width, mid-platform. Full depth.',prog:'Start 300 lbs (+20 from last session).'},
+    {n:'DB Romanian Deadlift',s:'3',r:'10-12',cue:'Soft knee, push hips back. Feel hamstring stretch.',prog:'Start 55/hand all sets.'},
+    {n:'Leg Extension',s:'3',r:'12-15',cue:'3-second slow eccentric. No jerking.',prog:'⚠️ DROP to 80 lbs. IT band flag May 12. Monitor.'},
+    {n:'Seated Leg Curl',s:'3',r:'12-15',cue:'Full range. Pause at peak contraction.',prog:'Start 90 lbs all sets.'},
+    {n:'DB Calf Raise',s:'4',r:'15-20',cue:'Full range. Pause at bottom stretch.',prog:'Start 45/hand all sets.'}]},
+  {d:'WED',l:'Active Recovery',c:'#40ccbb',ex:[
+    {n:'Zone 2 Cardio',s:'1',r:'25-30 min',cue:'HR 120-140 BPM. Conversational pace.',prog:'Non-negotiable. Drives RHR down.'},
+    {n:'Hip Flexor Stretch',s:'2',r:'60 sec/side',cue:'Kneeling lunge. Breathe into tension.',prog:'Addresses anterior pelvic tilt.'},
+    {n:'IT Band Foam Roll',s:'1',r:'2 min/side',cue:'Slow passes. Left side priority.',prog:'Non-negotiable post May 12 flag.'},
+    {n:'Thoracic Rotation',s:'2',r:'10/side',cue:'Seated or quadruped.',prog:'Addresses forward head posture.'},
+    {n:'Band Pull-Apart',s:'2',r:'20',cue:'Light band. Full range.',prog:'Shoulder health maintenance.'},
+    {n:'Dead Hang',s:'3',r:'10-30 sec',cue:'Thumb wrapped. Breathe.',prog:'Currently 3×10 sec. Add 2-3 sec/week.'}]},
+  {d:'THU',l:'Upper Pull',c:'#aa66ff',ex:[
+    {n:'Lat Pulldown',s:'4',r:'10-12',cue:'Drive elbows to hips — lats not biceps.',prog:'⚠️ Start 121 lbs. L shoulder mild at 110. Work toward 143×12.'},
+    {n:'Seated Cable Row',s:'3',r:'10-12',cue:'Chest tall. Squeeze shoulder blades.',prog:'Start 143 lbs. Target 165×12 all sets.'},
+    {n:'Chest-Supported Row',s:'3',r:'10-12',cue:'Elbows at 45°. Underhand grip.',prog:'Start 55/hand. Build toward 70/hand.'},
+    {n:'Face Pull',s:'3',r:'15-20',cue:'Pull to forehead. Elbows high. External rotation.',prog:'⚠️ Start 55 lbs. L elbow resolved at 55.'},
+    {n:'DB Bicep Curl',s:'3',r:'12-15',cue:'Strict. Supinate at top. Slow negative.',prog:'Start 25/hand. Bump to 30 Set 3.'}]},
+  {d:'FRI',l:'Full Body',c:'#ff6688',ex:[
+    {n:'Barbell RDL',s:'3',r:'15',cue:'Hip hinge. Push hips back. Feel hamstrings load.',prog:'Start 95 lbs — first session baseline. Hold here through deload.'},
+    {n:'Machine Chest Press',s:'3',r:'10-12',cue:'Full range. Controlled.',prog:'Start 130 lbs. Target 145×12 before progressing.'},
+    {n:'Single-Arm Cable Row',s:'3',r:'12/side',cue:'Full retraction. Stable core.',prog:'60 lbs. Left side weaker — let it catch up naturally.'},
+    {n:'Leg Press (light)',s:'2',r:'20',cue:'60% of Tuesday weight. Conditioning.',prog:'200 lbs. Stay here — this is not a strength set.'},
+    {n:'Plank',s:'3',r:'45 sec',cue:'Posterior pelvic tilt. Glutes squeezed.',prog:'Hit 3×45 sec clean, then add 5 sec/week.'},
+    {n:'Crunch Machine',s:'3',r:'15-20',cue:'Control the negative on every rep.',prog:'Start 165 lbs. Hit 3×20 before returning to 185.'}]},
+  {d:'SAT',l:'Optional',c:'#ffa040',ex:[
+    {n:'Light cardio',s:'—',r:'20-30 min',cue:'Easy pace. Enjoy it.',prog:'Optional.'},
+    {n:'Mobility work',s:'—',r:'—',cue:'Focus on tight areas.',prog:'Optional.'}]},
+  {d:'SUN',l:'Rest & Check-in',c:'#1e1e38',ex:[
+    {n:'Full recovery',s:'—',r:'—',cue:'Rest is where gains happen.',prog:'Non-negotiable.'},
+    {n:'Hume export + Claude check-in',s:'—',r:'—',cue:'Export weekly Hume summary. Upload here.',prog:'Sunday morning — 9am.'}]}
+];
+
+// ── STATE ─────────────────────────────────────────────
+var cur='dash',openDay=null,dayT='training',selE=7,charts={},synSt={},shWO=[];
+var foodLog=JSON.parse(localStorage.getItem('ac_fl')||'[]');
+var macH=JSON.parse(localStorage.getItem('ac_mh')||JSON.stringify([
+  {date:'5/11/26',cal:2300,p:203,c:130,fat:97,notes:'Best protein day yet. Fat over from thighs.'},
+  {date:'5/12/26',cal:2310,p:200.5,c:128,fat:112.5,notes:'200g+ protein day 2. Fat over — thighs+sausage+80/20 beef.'},
+  {date:'5/13/26',cal:2415,p:180.5,c:203,fat:96.5,notes:'Groceries tight. Carbs hit target first time.'},
+  {date:'5/14/26',cal:1400,p:130,c:120,fat:50,notes:'Meeting-heavy day. Chicken breast debut.'},
+  {date:'5/15/26',cal:2065,p:200,c:161,fat:68,notes:'Best day of week. 200g protein, fat under target, best carbs.'}
+]));
+var wLog=JSON.parse(localStorage.getItem('ac_wl')||JSON.stringify([
+  // ── DELOAD WEEK 7 (May 17-23) — PRE-FILLED ──────────
+  // MON May 19 — Upper Push DELOAD (2 sets each, same weight)
+  {date:'5/19/26',day:'MON 🔄DELOAD',ex:'DB Bench Press',cat:'Push',w:'45-50/hand',s1:'12',s2:'12',rpe:'6',notes:'DELOAD: 2 sets only. Same weight as Week 6. Stop here — do NOT add a 3rd set.'},
+  {date:'5/19/26',day:'MON 🔄DELOAD',ex:'Incline DB Press',cat:'Push',w:'45/hand',s1:'10',s2:'10',rpe:'6',notes:'DELOAD: 2 sets only. 45/hand same as Week 6.'},
+  {date:'5/19/26',day:'MON 🔄DELOAD',ex:'DB Shoulder Press',cat:'Push',w:'25/hand',s1:'12',s2:'12',rpe:'6',notes:'DELOAD: 2 sets only. 25/hand same as Week 6.'},
+  {date:'5/19/26',day:'MON 🔄DELOAD',ex:'Cable Lateral Raise',cat:'Push',w:'22.5/hand',s1:'15',s2:'15',rpe:'5',notes:'DELOAD: 2 sets only. 22.5/hand same as Week 6.'},
+  {date:'5/19/26',day:'MON 🔄DELOAD',ex:'Tricep Rope Pushdown',cat:'Push',w:'44',s1:'15',s2:'15',rpe:'5',notes:'DELOAD: 2 sets only. 44 lbs same as Week 6.'},
+  // TUE May 20 — Lower DELOAD
+  {date:'5/20/26',day:'TUE 🔄DELOAD',ex:'Leg Press',cat:'Lower',w:'300',s1:'12',s2:'12',rpe:'6',notes:'DELOAD: 2 sets only. 300 lbs (your next session weight — establish it lightly).'},
+  {date:'5/20/26',day:'TUE 🔄DELOAD',ex:'DB Romanian Deadlift',cat:'Lower',w:'55/hand',s1:'12',s2:'12',rpe:'6',notes:'DELOAD: 2 sets only. 55/hand same as Week 6.'},
+  {date:'5/20/26',day:'TUE 🔄DELOAD',ex:'Leg Extension',cat:'Lower',w:'80',s1:'12',s2:'12',rpe:'5',notes:'DELOAD: 2 sets only. 80 lbs (reduced for IT band). Slow 3-sec eccentric.'},
+  {date:'5/20/26',day:'TUE 🔄DELOAD',ex:'Seated Leg Curl',cat:'Lower',w:'90',s1:'12',s2:'12',rpe:'5',notes:'DELOAD: 2 sets only. 90 lbs same as Week 6.'},
+  {date:'5/20/26',day:'TUE 🔄DELOAD',ex:'DB Calf Raise',cat:'Lower',w:'45/hand',s1:'20',s2:'20',rpe:'5',notes:'DELOAD: 2 sets only. 45/hand same as Week 6.'},
+  // THU May 22 — Upper Pull DELOAD
+  {date:'5/22/26',day:'THU 🔄DELOAD',ex:'Lat Pulldown',cat:'Pull',w:'121',s1:'12',s2:'12',rpe:'6',notes:'DELOAD: 2 sets only. Start at 121 lbs — L shoulder monitor.'},
+  {date:'5/22/26',day:'THU 🔄DELOAD',ex:'Seated Cable Row',cat:'Pull',w:'143',s1:'12',s2:'12',rpe:'6',notes:'DELOAD: 2 sets only. 143 lbs same as Week 6.'},
+  {date:'5/22/26',day:'THU 🔄DELOAD',ex:'Chest-Supported Row',cat:'Pull',w:'55/hand',s1:'12',s2:'12',rpe:'6',notes:'DELOAD: 2 sets only. 55/hand same as Week 6.'},
+  {date:'5/22/26',day:'THU 🔄DELOAD',ex:'Face Pull',cat:'Pull',w:'55',s1:'15',s2:'15',rpe:'5',notes:'DELOAD: 2 sets only. 55 lbs — L elbow was resolved here, stay at 55.'},
+  {date:'5/22/26',day:'THU 🔄DELOAD',ex:'DB Bicep Curl',cat:'Pull',w:'25/hand',s1:'15',s2:'15',rpe:'5',notes:'DELOAD: 2 sets only. 25/hand same as Week 6.'},
+  // FRI May 23 — Full Body DELOAD
+  {date:'5/23/26',day:'FRI 🔄DELOAD',ex:'Barbell RDL',cat:'Lower',w:'95',s1:'15',s2:'15',rpe:'5',notes:'DELOAD: 2 sets only. 95 lbs same as Week 6 debut. Feel the pattern, no grinding.'},
+  {date:'5/23/26',day:'FRI 🔄DELOAD',ex:'Machine Chest Press',cat:'Push',w:'130',s1:'12',s2:'12',rpe:'5',notes:'DELOAD: 2 sets only. 130 lbs — your Week 6 working weight.'},
+  {date:'5/23/26',day:'FRI 🔄DELOAD',ex:'Single-Arm Cable Row',cat:'Pull',w:'60',s1:'12',s2:'12',rpe:'5',notes:'DELOAD: 2 sets only. 60 lbs both sides.'},
+  {date:'5/23/26',day:'FRI 🔄DELOAD',ex:'Leg Press (light)',cat:'Lower',w:'200',s1:'20',s2:'20',rpe:'5',notes:'DELOAD: Both sets. 200 lbs conditioning — this one keeps both sets as written.'},
+  {date:'5/23/26',day:'FRI 🔄DELOAD',ex:'Plank',cat:'Core',w:'—',s1:'45s',s2:'45s',rpe:'6',notes:'DELOAD: 2 sets only. 45 sec each — you earned these.'},
+  {date:'5/23/26',day:'FRI 🔄DELOAD',ex:'Crunch Machine',cat:'Core',w:'165',s1:'20',s2:'20',rpe:'5',notes:'DELOAD: 2 sets only. 165 lbs same as Week 6.'},
+  // ── WEEK 6 SESSIONS ──────────────────────────────────
+  {date:'5/15/26',day:'FRI',ex:'Barbell RDL',cat:'Lower',w:'95',s1:'15',s2:'15',s3:'15',rpe:'7',notes:'First barbell session. Hip hinge solid. Next: hold at 95.'},
+  {date:'5/15/26',day:'FRI',ex:'Machine Chest Press',cat:'Push',w:'100-145',s1:'12',s2:'12',s3:'10',rpe:'8',notes:'100 too easy, 130 easy, 145×10. Next: start 130, target 145×12.'},
+  {date:'5/15/26',day:'FRI',ex:'Single-Arm Cable Row',cat:'Pull',w:'60',s1:'12',s2:'12',s3:'12',rpe:'7',notes:'60 lbs both sides. Left weaker. Hold at 60.'},
+  {date:'5/15/26',day:'FRI',ex:'Leg Press (light)',cat:'Lower',w:'200',s1:'20',s2:'20',rpe:'6',notes:'Conditioning set. Resisted adding weight. Good.'},
+  {date:'5/15/26',day:'FRI',ex:'Plank',cat:'Core',w:'—',s1:'35s',s2:'45s',s3:'45s',rpe:'9',notes:'Instantly shaking lol. Pushed to 45s last 2 sets. Best set of week.'},
+  {date:'5/15/26',day:'FRI',ex:'Crunch Machine',cat:'Core',w:'165-185',s1:'15',s2:'15',s3:'20',rpe:'8',notes:'Planks gassed core. 185×15×2 then 165×20. Next: start 165.'},
+  {date:'5/14/26',day:'THU',ex:'Lat Pulldown',cat:'Pull',w:'110-143',s1:'12',s2:'12',s3:'10',s4:'10',rpe:'8',notes:'L shoulder mild at 110. 143 heavy. Next: start 121.'},
+  {date:'5/14/26',day:'THU',ex:'Seated Cable Row',cat:'Pull',w:'121-165',s1:'12',s2:'12',s3:'12',rpe:'8',notes:'165×12. Next: start 143, target 165×12 all sets.'},
+  {date:'5/14/26',day:'THU',ex:'Chest-Supported Row',cat:'Pull',w:'45-70/hand',s1:'12',s2:'12',s3:'12',rpe:'9',notes:'GREAT PUMP at 70/hand. Next: start 55/hand.'},
+  {date:'5/14/26',day:'THU',ex:'Face Pull',cat:'Pull',w:'44-55',s1:'15',s2:'18',s3:'15',rpe:'7',notes:'L elbow resolved at 55. Start 55 all sets.'},
+  {date:'5/14/26',day:'THU',ex:'DB Bicep Curl',cat:'Pull',w:'25-30/hand',s1:'15',s2:'15',s3:'12',rpe:'7',notes:'Strong supination focus. Next: start 25, bump 30 Set 3.'},
+  {date:'5/12/26',day:'TUE',ex:'Leg Press',cat:'Lower',w:'280',s1:'12',s2:'12',s3:'12',s4:'14',rpe:'7',notes:'Baseline. 280×14 Set 4. Next: 300 lbs.'},
+  {date:'5/12/26',day:'TUE',ex:'DB Romanian Deadlift',cat:'Lower',w:'50-55/hand',s1:'12',s2:'12',s3:'12',rpe:'8',notes:'55 Set 3 — hamstrings engaged. Next: 55/hand all sets.'},
+  {date:'5/12/26',day:'TUE',ex:'Leg Extension',cat:'Lower',w:'90',s1:'12',s2:'12',s3:'12',rpe:'8',notes:'⚠️ L IT band strain Set 3. Next: DROP to 80 lbs.'},
+  {date:'5/12/26',day:'TUE',ex:'Seated Leg Curl',cat:'Lower',w:'80-90',s1:'12',s2:'12',s3:'12',rpe:'7',notes:'80→90. Next: 90 all sets.'},
+  {date:'5/12/26',day:'TUE',ex:'DB Calf Raise',cat:'Lower',w:'40-45/hand',s1:'20',s2:'20',s3:'20',s4:'20',rpe:'6',notes:'Bumped to 45 Set 4. Next: 45/hand all sets.'},
+  {date:'5/11/26',day:'MON',ex:'DB Bench Press',cat:'Push',w:'40-50/hand',s1:'12',s2:'12',s3:'12',rpe:'8',notes:'40→45→50/hand. Next: start 45, aim 50×12 all sets.'},
+  {date:'5/11/26',day:'MON',ex:'Incline DB Press',cat:'Push',w:'45/hand',s1:'9',s2:'10',s3:'10',rpe:'7',notes:'Stay at 45 — hit 3×10+ first.'},
+  {date:'5/11/26',day:'MON',ex:'DB Shoulder Press',cat:'Push',w:'30-25/hand',s1:'8',s2:'12',s3:'10',rpe:'8',notes:'Sequencing fatigue. Start 25/hand next.'},
+  {date:'5/11/26',day:'MON',ex:'Cable Lateral Raise',cat:'Push',w:'20-22.5/hand',s1:'15',s2:'15',s3:'15',rpe:'6',notes:'22.5 hit 15×2. Start 22.5 next.'},
+  {date:'5/11/26',day:'MON',ex:'Tricep Rope Pushdown',cat:'Push',w:'44',s1:'10',s2:'15',s3:'15',rpe:'8',notes:'44 nailed 15×2. Stay at 44.'}
+]));
+var jLog=JSON.parse(localStorage.getItem('ac_jl')||'[]');
+
+// ── STORAGE ───────────────────────────────────────────
+function svF(){localStorage.setItem('ac_fl',JSON.stringify(foodLog))}
+function svM(){localStorage.setItem('ac_mh',JSON.stringify(macH))}
+function svW(){localStorage.setItem('ac_wl',JSON.stringify(wLog))}
+function svJ(){localStorage.setItem('ac_jl',JSON.stringify(jLog))}
+
+// ── HELPERS ───────────────────────────────────────────
+function scol(s){return s==='red'?'var(--red)':s==='amber'?'var(--amb)':'var(--g)'}
+function pill(t,c){return '<span class="pill" style="background:'+c+'22;border:1px solid '+c+'44;color:'+c+'">'+t+'</span>'}
+function hd(ic,ti,su){return '<div class="sh"><div style="display:flex;align-items:center;gap:7px"><span style="font-size:19px">'+ic+'</span><div><h2>'+ti+'</h2>'+(su?'<div class="sh-s">'+su+'</div>':'')+'</div></div><div class="sh-l"></div></div>'}
+function sc(l,v,sub,t,c){
+  var tc=t&&t[0]==='↑'?'var(--g)':t&&t[0]==='↓'?'var(--red)':'var(--amb)';
+  return '<div class="sc2"><div class="scl">'+l+'</div><div class="scv" style="color:'+(c||'var(--g)')+'">'+v+'</div>'+(sub?'<div class="scs">'+sub+'</div>':'')+(t?'<div class="sct" style="color:'+tc+'">'+t+'</div>':'')+'</div>';
+}
+function tots(){return foodLog.reduce(function(a,f){return{cal:a.cal+Number(f.cal),p:a.p+Number(f.p),c:a.c+Number(f.c),fat:a.fat+Number(f.fat)}},{cal:0,p:0,c:0,fat:0})}
+function tgt(){return dayT==='training'?{cal:2400,p:220,c:230,fat:75}:{cal:2100,p:210,c:160,fat:80}}
+function toStr(){return new Date().toLocaleDateString('en-US',{month:'numeric',day:'numeric',year:'2-digit'})}
+function dow(){return['SUN','MON','TUE','WED','THU','FRI','SAT'][new Date().getDay()]}
+function gd(d){
+  var tg={cal:2400,p:220,c:230,fat:75},s=0;
+  s+=Math.min(40,Math.round((d.p/tg.p)*40));
+  var co=Math.abs(d.cal-tg.cal);s+=co<100?30:co<200?20:co<400?10:0;
+  s+=d.fat<=tg.fat+10?15:d.fat<=tg.fat+25?8:0;
+  s+=d.c>=tg.c*.7?15:d.c>=tg.c*.5?8:0;
+  var p=s/100;return p>=.9?'A':p>=.8?'B+':p>=.7?'B':p>=.6?'C+':p>=.5?'C':'D';
+}
+function gc(g){return g[0]==='A'?'var(--g)':g[0]==='B'?'var(--teal)':g==='C+'?'var(--amb)':'var(--red)'}
+
+// ── MODAL ─────────────────────────────────────────────
+function openM(ic,ti,su,body){
+  document.getElementById('mic').textContent=ic;
+  document.getElementById('mti').textContent=ti;
+  document.getElementById('msu').textContent=su;
+  document.getElementById('mbd').innerHTML=body;
+  document.getElementById('ov').classList.remove('hid');
+  document.body.style.overflow='hidden';
+}
+function closeM(){document.getElementById('ov').classList.add('hid');document.body.style.overflow=''}
+function closeOv(e){if(e.target===document.getElementById('ov'))closeM()}
+
+function openBM(i){
+  var b=BM[i],c=scol(b.s),p=Math.min(100,Math.max(0,((b.v-b.lo*.4)/(b.hi*1.6-b.lo*.4))*100));
+  openM(b.ic,b.n,b.v+' '+b.u+' · Target: '+b.lo+'–'+b.hi,
+    '<div class="mscr"><div class="srng" style="background:'+c+'22;border:2px solid '+c+'44;color:'+c+'">'+b.v+'</div><div>'+
+    '<div style="color:'+c+';font-size:12px;font-weight:600">'+(b.s==='red'?'🔴 DEFICIENT':b.s==='amber'?'🟡 NEEDS ATTENTION':'🟢 OPTIMAL')+'</div>'+
+    '<div style="color:var(--dim);font-size:10px;font-family:monospace;margin-top:2px">Range: '+b.lo+'–'+b.hi+' '+b.u+'</div>'+
+    '<div style="background:var(--mid);border-radius:3px;height:4px;margin-top:8px;width:180px"><div style="background:'+c+';height:4px;border-radius:3px;width:'+p+'%"></div></div></div></div>'+
+    '<div class="msec"><div class="mst">Why It Matters</div><div class="mf"><div class="mfv">'+b.why+'</div></div></div>'+
+    '<div class="msec"><div class="mst">Your Result</div><div class="mf '+(b.s==='red'?'r':b.s==='amber'?'w':'g')+'"><div class="mfv">'+b.yours+'</div></div></div>'+
+    '<div class="msec"><div class="mst">Fix / Maintain</div><div class="mf"><div class="mfv">'+b.fix+'</div></div></div>'+
+    '<div class="msec"><div class="mst">Timeline</div><div class="mf"><div class="mfv">'+b.time+'</div></div></div>'+
+    '<div class="msec"><div class="mst">Interactions</div><div class="mf"><div class="mfv">'+b.inter+'</div></div></div>');
+}
+
+function openSU(i){
+  var s=SUPP[i],c=s.s==='active'?'var(--g)':s.s==='missing'?'var(--red)':'var(--amb)';
+  openM(s.ic,s.n,s.m,
+    '<div style="padding:10px 12px;background:var(--card2);border-radius:10px;margin-bottom:12px;display:flex;align-items:center;gap:10px">'+
+    '<div style="font-size:28px">'+s.ic+'</div><div>'+
+    '<div style="color:'+c+';font-size:12px;font-weight:600">'+(s.s==='active'?'✅ ACTIVE IN STACK':s.s==='missing'?'❌ NOT PURCHASED — URGENT':'⚡ CONSIDER')+'</div>'+
+    '<div style="color:var(--dim);font-size:10px;font-family:monospace;margin-top:2px">Started: '+s.st+'</div></div></div>'+
+    '<div class="msec"><div class="mst">Mechanism</div><div class="mf"><div class="mfv">'+s.mec+'</div></div></div>'+
+    '<div class="msec"><div class="mst">Evidence</div><div class="mf"><div class="mfv">'+s.ev+'</div></div></div>'+
+    '<div class="msec"><div class="mst">Your Situation</div><div class="mf '+(s.s==='missing'?'r':s.s==='active'?'g':'w')+'"><div class="mfv">'+s.yo+'</div></div></div>'+
+    '<div class="msec"><div class="mst">Safety</div><div class="mf w"><div class="mfv">'+s.sf+'</div></div></div>'+
+    '<div class="msec"><div class="mst">Notes</div><div class="mf"><div class="mfv">'+s.nt+'</div></div></div>');
+}
+
+function openEX(di,ei){
+  var d=PROG[di],ex=d.ex[ei];
+  openM('🏋️',ex.n,d.l+' · '+ex.s+' sets × '+ex.r+' reps',
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">'+
+    '<div style="background:var(--card2);border-radius:8px;padding:9px"><div class="mfk">SETS</div><div style="font-size:20px;font-weight:900;color:var(--g);font-family:\'Barlow Condensed\',sans-serif">'+ex.s+'</div></div>'+
+    '<div style="background:var(--card2);border-radius:8px;padding:9px"><div class="mfk">REPS</div><div style="font-size:20px;font-weight:900;color:var(--g);font-family:\'Barlow Condensed\',sans-serif">'+ex.r+'</div></div></div>'+
+    '<div class="msec"><div class="mst">Coaching Cue</div><div class="mf g"><div class="mfv">'+ex.cue+'</div></div></div>'+
+    '<div class="msec"><div class="mst">Progression Target</div><div class="mf"><div class="mfv">'+ex.prog+'</div></div></div>'+
+    '<div class="msec"><div class="mst">Progression Rules</div><div class="mf"><div class="mfv">Hit TOP of rep range on ALL sets before adding weight. Add minimum increment next session.</div></div></div>'+
+    '<div class="msec"><div class="mst">RPE Target</div><div class="mf"><div class="mfv">7-8/10. Finish each set with 2-3 reps left. Grinding = too heavy. All easy = time to progress.</div></div></div>');
+}
+
+function openRD(i){
+  var p=RD[i];
+  var sts=p.st.map(function(s){return '<div class="mf" style="margin-bottom:5px"><div class="mfk">'+s.t+'</div><div class="mfv">'+s.r+' <a href="'+s.u+'" target="_blank" style="color:var(--g);font-size:9px;text-decoration:none">→ Source</a></div></div>';}).join('');
+  openM(p.ic,p.n,p.ev+' · '+p.gl,
+    '<div style="padding:11px 13px;background:var(--card2);border-radius:10px;margin-bottom:12px;display:flex;align-items:center;gap:10px">'+
+    '<div style="font-size:30px">'+p.ic+'</div><div>'+pill(p.tag,p.tc)+
+    '<div style="font-size:11px;color:var(--tx);margin-top:5px">'+p.ev+' · Half-life: '+p.hl+'</div>'+
+    '<div style="font-size:10px;color:var(--dim);margin-top:2px">FDA: '+p.fd+'</div></div></div>'+
+    '<div class="msec"><div class="mst">What It Is</div><div class="mf"><div class="mfv">'+p.su+'</div></div></div>'+
+    '<div class="msec"><div class="mst">Your Context</div><div class="mf g"><div class="mfv">'+p.ky+'</div></div></div>'+
+    '<div class="msec"><div class="mst">Key Studies</div>'+sts+'</div>'+
+    '<div class="msec"><div class="mst">Safety</div><div class="mf w"><div class="mfv">'+p.sf+'</div></div></div>'+
+    '<div class="msec"><div class="mst">Priority</div><div class="mf '+(p.pr.startsWith('ON')||p.pr.startsWith('HIGH')?'g':'w')+'"><div class="mfv">'+p.pr+'</div></div></div>'+
+    '<div style="text-align:center;margin-top:10px"><a href="https://docs.google.com/document/d/17-xZQvZv_SPQXrh5GE2zDfcZO2CsO8kOrELwC6ojvmk/edit" target="_blank" style="background:rgba(200,245,96,.12);border:1px solid rgba(200,245,96,.25);color:var(--g);border-radius:7px;padding:8px 16px;font-size:11px;font-weight:600;text-decoration:none;display:inline-block">📄 Full Research Document →</a></div>');
+}
+
+function openMD(i){
+  var d=macH[i],g=gd(d),gco=gc(g),tg={cal:2400,p:220,c:230,fat:75};
+  var cats=[['Calories',d.cal,tg.cal,''],['Protein',d.p,tg.p,'g'],['Carbs',d.c,tg.c,'g'],['Fat',d.fat,tg.fat,'g']];
+  var catH=cats.map(function(x){
+    var pct=Math.round((x[1]/x[2])*100);
+    var co=x[0]==='Fat'?(x[1]>x[2]+10?'var(--red)':x[1]>x[2]?'var(--amb)':'var(--g)'):(pct>=90?'var(--g)':pct>=70?'var(--amb)':'var(--red)');
+    return '<div class="gcat"><div class="gcv" style="color:'+co+'">'+x[1]+x[3]+'</div><div class="gcl">'+x[0].toUpperCase()+'</div><div style="font-size:9px;color:'+co+';margin-top:2px">'+pct+'%</div></div>';
+  }).join('');
+  var vsH=cats.map(function(x){
+    var diff=x[1]-x[2],good=x[0]==='Fat'?diff<=10:diff>=-x[2]*.15;
+    return '<div class="mf '+(good?'g':'w')+'"><div class="mfk">'+x[0].toUpperCase()+'</div><div class="mfv">'+x[1]+x[3]+' vs '+x[2]+x[3]+' — '+(diff>=0?'+':'')+diff+x[3]+' '+(good?'✓':'⚠')+'</div></div>';
+  }).join('');
+  openM('🍽️',d.date+' — Daily Report','Grade: '+g,
+    '<div class="grow"><div class="grd" style="color:'+gco+'">'+g+'</div><div><div style="font-family:\'Barlow Condensed\',sans-serif;font-size:16px;font-weight:900;color:var(--g)">DAILY GRADE</div><div style="font-size:10px;color:var(--dim);font-family:monospace;margin-top:2px">'+d.date+(d.notes?' · '+d.notes:'')+'</div></div></div>'+
+    '<div class="gcats" style="margin-bottom:12px">'+catH+'</div>'+
+    '<div class="msec"><div class="mst">vs Targets</div>'+vsH+'</div>');
+}
+
+function calcRC(){
+  var vl=parseFloat(document.getElementById('rc-v').value)||20;
+  var wt=parseFloat(document.getElementById('rc-w').value)||2;
+  var ds=parseFloat(document.getElementById('rc-d').value)||2;
+  var conc=vl/wt,vol=ds/conc,units=Math.round(vol*100),doses=Math.floor(vl/ds);
+  document.getElementById('rc-r').innerHTML='<div style="color:var(--g);font-weight:600;margin-bottom:6px">RESULTS:</div><div style="font-family:monospace;line-height:1.9;font-size:11px">Concentration: <span style="color:var(--g)">'+conc.toFixed(2)+' mg/mL</span><br>Volume/injection: <span style="color:var(--g)">'+vol.toFixed(2)+' mL</span><br>U-100 syringe: <span style="color:var(--g)">'+units+' units</span><br>Doses/vial: <span style="color:var(--g)">'+doses+'</span><br>Vial lasts (weekly): <span style="color:var(--g)">~'+doses+' weeks</span></div>';
+}
+
+// ── WORKOUT LOG ───────────────────────────────────────
+function wlRender(limit){
+  var all=wLog.slice();
+  shWO.forEach(function(r){if(!all.find(function(s){return s.date===r.date&&s.ex===r.ex}))all.push(r)});
+  if(!all.length)return '<div class="empty">No sets logged yet.</div>';
+  var sess={};
+  all.forEach(function(s){var k=(s.date||'?')+' — '+(s.day||'');if(!sess[k])sess[k]=[];sess[k].push(s)});
+  var en=Object.entries(sess);
+  var sh2=limit?en.slice(0,limit):en;
+  var html=sh2.map(function(e){
+    var k=e[0],sets=e[1];
+    return '<div class="wli"><div class="wls">'+k+'</div>'+sets.map(function(s){
+      var reps=[s.s1,s.s2,s.s3,s.s4].filter(Boolean).map(function(r,i){return 'S'+(i+1)+': '+(s.w?s.w+'× ':'')+r}).join(' · ');
+      return '<div class="wle"><div><div class="wlen">'+s.ex+'</div><span style="font-size:8px;color:var(--dim)">'+s.cat+'</span></div><div class="wles">'+reps+(s.rpe?'<br><span style="color:var(--amb)">RPE '+s.rpe+'</span>':'')+(s.notes?'<br><span style="color:var(--dim);font-size:8px">'+s.notes+'</span>':'')+'</div></div>';
+    }).join('')+'</div>';
+  }).join('');
+  if(limit&&en.length>limit)html+='<div style="text-align:center;margin-top:8px"><button class="abn" onclick="go(\'workout\')">View all '+en.length+' sessions →</button></div>';
+  return html;
+}
+// ── PAGES ─────────────────────────────────────────────
+var SQ=[
+  {n:'Creatine Monohydrate',brand:'Naked Nutrition',grade:'A',score:96,ic:'💪',tag:'NSF CERTIFIED',tc:'#c8f560',
+   form:'Creatine monohydrate — only form with robust clinical evidence',dose:'5g per serving ✅ (clinical: 3-5g/day)',
+   trans:'Single ingredient — full disclosure ✅',clean:'Zero fillers, zero artificial ingredients ✅',cert:'NSF Certified for Sport ✅',
+   verdict:'As close to perfect as a supplement gets. Buy again. No reason to switch.',
+   upgrade:'None needed.',color:'var(--g)'},
+  {n:'Vitamin D3 5,000 IU',brand:'NOW Foods',grade:'A-',score:87,ic:'☀️',tag:'GMP CERTIFIED',tc:'#c8f560',
+   form:'D3 cholecalciferol in olive oil softgel ✅ (87% more effective than D2)',dose:'5,000 IU ✅ (appropriate for your deficiency)',
+   trans:'Full disclosure ✅',clean:'Olive oil base aids absorption. Clean softgel. ✅',cert:'GMP Certified ✅',
+   verdict:'Excellent D3. Only gap is no K2 included — now fixed by taking K2 separately.',
+   upgrade:'Already fixed — taking K2 MK-7 separately. Pair permanently.',color:'var(--g)'},
+  {n:'Magnesium Bisglycinate',brand:'(current brand)',grade:'A',score:93,ic:'🌙',tag:'BEST FORM',tc:'#c8f560',
+   form:'Bisglycinate ✅ (~40% absorption vs <4% for oxide)',dose:'210mg elemental ✅ (clinical: 200-400mg)',
+   trans:'Full disclosure ✅',clean:'Clean capsule, minimal excipients ✅',cert:'GMP ✅',
+   verdict:'Best form of magnesium available. Perfect pre-bed supplement for sleep and recovery.',
+   upgrade:'None needed. This is the right form at the right dose.',color:'var(--g)'},
+  {n:'Omega-3 EPA+DHA',brand:'Aldi (current)',grade:'B+',score:82,ic:'🐟',tag:'EE FORM',tc:'#4488ff',
+   form:'Ethyl Ester (EE) — functional but not optimal ⚠️',dose:'1,200mg EPA + 850mg DHA = 2,050mg per serving ✅',
+   trans:'Full disclosure ✅',clean:'Highly refined fish oil. GMP compliant. Non-GMO. ✅',cert:'GMP compliant ✅',
+   verdict:'Solid everyday omega-3. EE form works well taken with fat. One serving = 2,050mg EPA+DHA.',
+   upgrade:'Nordic Naturals Ultimate Omega (triglyceride form) → A grade. ~$30/month.',color:'var(--blue)'},
+  {n:'Zinc Gluconate 30mg',brand:'Nature Made',grade:'B+',score:81,ic:'⚡',tag:'USP VERIFIED',tc:'#4488ff',
+   form:'Zinc gluconate — good bioavailability, not optimal ⚠️',dose:'30mg ✅ (clinical: 15-30mg)',
+   trans:'Full disclosure ✅',clean:'USP Verified — confirms label accuracy and no contaminants ✅',cert:'USP Verified ✅',
+   verdict:'Reliable and verified. Gluconate is effective, just not the best-absorbing form.',
+   upgrade:'Zinc picolinate 30mg (Thorne or Doctor\'s Best) → A grade.',color:'var(--blue)'},
+  {n:'Alpha Pro Pre-Workout',brand:'Alpha',grade:'B',score:74,ic:'⚡',tag:'GMP ONLY',tc:'#ffa040',
+   form:'L-Citrulline (not malate) ✅ | Ashwagandha 400mg ✅ | Beta Alanine 2,500mg ✅',dose:'L-Citrulline 6,000mg ✅ | Beta Alanine 2,500mg ✅ | Caffeine 200mg ✅',
+   trans:'Mostly disclosed — some proprietary elements ⚠️',clean:'Acceptable excipients. No red flags. ✅',cert:'GMP only — no NSF or Informed Sport ⚠️',
+   verdict:'Genuinely well-formulated for price. L-Citrulline (not malate) at 6,000mg is a quality indicator. No sport cert is the main weakness.',
+   upgrade:'Legion Pulse or Transparent Labs Bulk → A grade (NSF certified, fully disclosed).',color:'var(--amb)'},
+  {n:'Gut/Prebiotic Blend',brand:'Naked Nutrition',grade:'B+',score:80,ic:'🦠',tag:'CLEAN LABEL',tc:'#4488ff',
+   form:'Bacillus subtilis (spore-forming) ✅ | Prebiotic fiber ✅ | Glutamine ✅',dose:'5 Billion CFU ✅ (adequate for general gut health)',
+   trans:'Full disclosure ✅',clean:'No artificial sweeteners, no colors ✅',cert:'GMP ✅ — no third party sport cert ⚠️',
+   verdict:'Smart formulation. Spore-forming probiotic survives stomach acid without refrigeration. Clean label.',
+   upgrade:'Seed DS-01 → A grade (full third party testing, 53.6B AFU, clinically studied strains).',color:'var(--blue)'},
+  {n:'K2 MK-7 100mcg',brand:'Nutricost',grade:'A-',score:88,ic:'🦴',tag:'MK-7 FORM ✅',tc:'#c8f560',
+   form:'MK-7 (menaquinone-7) ✅ — correct long half-life form. 24+ hour activity. NOT MK-4.',dose:'100mcg per softgel ✅ — clinical range 100-200mcg for D3 co-administration. Appropriate at 5,000 IU D3.',
+   trans:'Clean front label ✅ | 120 servings ✅',clean:'Softgel format — likely MCT or sunflower oil base ✅ | No artificial colors ✅',cert:'Nutricost Quality Guarantee ✅ | Third party tested per brand policy ✅ | No NSF/USP formal cert ⚠️',
+   verdict:'Right form, right dose, right brand. Closes the last safety gap in your stack. D3+K2 combination is now properly configured. Always take together with D3.',
+   upgrade:'200mcg dose or Life Extension/Jarrow MK-7 (stronger cert) → A grade.',color:'var(--g)'},
+  {n:'Whey Protein Isolate',brand:'(your tub)',grade:'A-',score:89,ic:'🥛',tag:'BATCH TESTED',tc:'#c8f560',
+   form:'Whey Protein Isolate (fermentation-derived) ✅ — highest purity process, virtually zero lactose',dose:'22g protein per scoop ✅ | 100 cal | 2g carbs (all fiber) | 0.5g fat ✅',
+   trans:'Full ingredient disclosure ✅ No proprietary blends ✅',clean:'Stevia sweetened (not sucralose) ✅ Natural flavors ✅ No artificial colors ✅ No titanium dioxide ✅',cert:'Batch tested for potency/purity ✅ No NSF/USP/Informed Sport visible ⚠️',
+   verdict:'Excellent daily driver protein. Whey isolate is the right form. Stevia instead of sucralose is a quality differentiator. Clean label, honest macros.',
+   upgrade:'Transparent Labs 100% Whey Isolate or Thorne Whey Protein Isolate (both NSF certified) → A grade.',color:'var(--g)'},
+  {n:'Steel HYPER² (sample)',brand:'Steel Supplements',grade:'B+',score:78,ic:'⚡',tag:'PERI-WORKOUT',tc:'#4488ff',
+   form:'Clear Whey Isolate ✅ | Glyco-X carb matrix ✅ | L-Citrulline 6g ✅ | Glycersize ✅ | Betaine 2.5g ✅',dose:'L-Citrulline 6,000mg ✅ | Creatine 2.5g ⚠️ (below 5g threshold) | Beta-Alanine 2g ⚠️',
+   trans:'Mostly disclosed — some elements unclear ⚠️',clean:'Sucralose ⚠️ | Artificial flavors ⚠️ | Otherwise acceptable',cert:'GMP only — no NSF/Informed Sport ⚠️',
+   verdict:'Well-designed peri-workout carb + performance primer. Save for Week 8 high-output sessions. Do NOT stack with Alpha Pro on same day.',
+   upgrade:'Legion Pulse or Transparent Labs Bulk → A grade (NSF certified, fully disclosed).',color:'var(--blue)'},
+];
+
+// ── SUPPLEMENT MODAL ──────────────────────────────────────────
+function openSQ(i){
+  var s=SQ[i];
+  var gc=s.grade==='A'||s.grade==='A-'?'var(--g)':s.grade==='B+'||s.grade==='B'?'var(--blue)':s.grade==='C+'||s.grade==='C'?'var(--amb)':s.grade==='D'?'var(--red)':'var(--dim)';
+  openM('💊',s.n,s.brand+' · Grade: '+s.grade,
+    '<div style="display:flex;align-items:center;gap:14px;padding:12px 14px;background:var(--card2);border-radius:10px;margin-bottom:12px">'+
+    '<div style="font-size:36px;font-family:\'Barlow Condensed\',sans-serif;font-weight:900;color:'+gc+'">'+s.grade+'</div>'+
+    '<div>'+pill(s.tag,s.tc)+'<div style="font-size:10px;color:var(--dim);font-family:monospace;margin-top:5px">'+s.brand+'</div>'+
+    (s.score>0?'<div style="background:var(--mid);border-radius:3px;height:4px;margin-top:8px;width:180px"><div style="background:'+gc+';height:4px;border-radius:3px;width:'+s.score+'%"></div></div>':'')+'</div></div>'+
+    '<div class="msec"><div class="mst">Form Quality</div><div class="mf"><div class="mfv">'+s.form+'</div></div></div>'+
+    '<div class="msec"><div class="mst">Dose Efficacy</div><div class="mf"><div class="mfv">'+s.dose+'</div></div></div>'+
+    '<div class="msec"><div class="mst">Label Transparency</div><div class="mf"><div class="mfv">'+s.trans+'</div></div></div>'+
+    '<div class="msec"><div class="mst">Ingredient Cleanliness</div><div class="mf"><div class="mfv">'+s.clean+'</div></div></div>'+
+    '<div class="msec"><div class="mst">Certification</div><div class="mf"><div class="mfv">'+s.cert+'</div></div></div>'+
+    '<div class="msec"><div class="mst">Verdict</div><div class="mf '+(s.grade[0]==='A'?'g':s.grade[0]==='B'?'':'w')+'"><div class="mfv">'+s.verdict+'</div></div></div>'+
+    '<div class="msec"><div class="mst">Upgrade Path</div><div class="mf"><div class="mfv">'+s.upgrade+'</div></div></div>'+
+    '<div style="text-align:center;margin-top:10px"><a href="https://docs.google.com/document/d/1USLXNBCzJ_nTZAl7U1-eJ_Il_LaSMuAa60EdgFFY3BE/edit" target="_blank" style="background:rgba(200,245,96,.12);border:1px solid rgba(200,245,96,.25);color:var(--g);border-radius:7px;padding:8px 16px;font-size:11px;font-weight:600;text-decoration:none;display:inline-block">📄 Full Library Document →</a></div>');
+}
+
+
+
+var PAGES={
+
+dash:function(){
+  var t=tots(),tg=tgt(),td=macH.find(function(m){return m.date===toStr()});
+  var g=td?gd(td):null,gco=g?gc(g):'var(--dim)';
+  return hd('⚡','DASHBOARD','Week 7 · Deload · May 2026')+
+  '<div class="hb"><div class="hr2"><div class="hri"><div style="font-family:\'Barlow Condensed\',sans-serif;font-size:15px;font-weight:900;color:var(--g);line-height:1">720</div><div style="font-size:7px;color:var(--dim);font-family:monospace">HUME</div></div></div>'+
+  '<div><div style="font-family:\'Barlow Condensed\',sans-serif;font-size:17px;font-weight:900;color:var(--g);letter-spacing:1px">KYLE BYRAM</div>'+
+  '<div style="font-size:9px;color:var(--dim);font-family:monospace;margin-top:2px">Health Score: HIGH · Metabolic Age: 26</div>'+
+  '<div style="font-size:10px;color:var(--tx);margin-top:3px">Body recomposition · Week 7 Deload · 5-day split</div></div></div>'+
+  '<div class="g4">'+sc('Weight','217','lbs','↓ -9.1 lbs')+sc('Body Fat','22.1%','','↓ Dropping')+sc('Lean Mass','160.8','lbs','↑ Muscle confirmed','var(--g)')+sc('Resting HR','95','BPM','⚠ Elevated','var(--amb)')+'</div>'+
+  '<div class="aw">⚠️ <b>Week 7 Deload: May 17–23</b> — Same exercises, same weight, 50% volume. Stop 2 sets short every exercise. Do NOT skip.</div>'+
+  (td?'<div class="rc" onclick="openMD(0)"><div class="grow"><div class="grd" style="color:'+gco+'">'+g+'</div><div><div style="font-family:\'Barlow Condensed\',sans-serif;font-size:16px;font-weight:900;color:var(--g)">TODAY\'S NUTRITION</div><div style="font-size:10px;color:var(--dim);font-family:monospace">Tap for breakdown</div></div></div>'+
+  '<div class="gcats"><div class="gcat"><div class="gcv" style="color:var(--g)">'+td.cal+'</div><div class="gcl">CALORIES</div></div><div class="gcat"><div class="gcv" style="color:var(--blue)">'+td.p+'g</div><div class="gcl">PROTEIN</div></div><div class="gcat"><div class="gcv" style="color:var(--amb)">'+td.c+'g</div><div class="gcl">CARBS</div></div><div class="gcat"><div class="gcv" style="color:var(--pink)">'+td.fat+'g</div><div class="gcl">FAT</div></div></div></div>':'')+
+  '<div class="card"><div class="ct">RECENT WORKOUT</div>'+wlRender(1)+'</div>'+
+  '<div class="card"><div class="ct">PRIORITY ACTIONS</div>'+
+  [['❌','Buy K2 MK-7 (100-200mcg)','var(--red)'],['❌','Buy Omega-3 EPA+DHA (3-4g/day)','var(--red)'],['🔜','Deload Week May 17-23 (50% volume)','var(--blue)'],['⚠️','Confirm enclomiphene label with Dr. Cole','var(--amb)'],['📅','Urine protein test — add to next Rythm panel','var(--amb)'],['📅','Blood retest August 2026','var(--teal)']].map(function(x){
+    return '<div style="display:flex;align-items:center;gap:9px;padding:8px 10px;background:var(--card2);border-radius:8px;margin-bottom:6px"><span>'+x[0]+'</span><span style="font-size:11px;color:'+x[2]+';flex:1">'+x[1]+'</span></div>';
+  }).join('')+'</div>';
+},
+
+reports:function(){
+  var avg=macH.length?{
+    cal:Math.round(macH.reduce(function(a,d){return a+d.cal},0)/macH.length),
+    p:Math.round(macH.reduce(function(a,d){return a+d.p},0)/macH.length)
+  }:{cal:0,p:0};
+  return hd('📈','REPORTS','Daily · Weekly · Monthly')+
+  '<div class="card"><div class="ct">📅 WEEK 6 PERFORMANCE SUMMARY (May 11–15)</div>'+
+  '<div class="g4" style="margin-bottom:12px">'+
+  '<div style="background:var(--card2);border-radius:10px;padding:11px;text-align:center"><div style="font-family:\'Barlow Condensed\',sans-serif;font-size:22px;font-weight:900;color:var(--g)">217</div><div style="font-size:9px;color:var(--dim);font-family:monospace">END WEIGHT</div><div style="font-size:10px;color:var(--amb);margin-top:2px">+0.6 training water</div></div>'+
+  '<div style="background:var(--card2);border-radius:10px;padding:11px;text-align:center"><div style="font-family:\'Barlow Condensed\',sans-serif;font-size:22px;font-weight:900;color:var(--blue)">'+avg.p+'g</div><div style="font-size:9px;color:var(--dim);font-family:monospace">AVG PROTEIN</div><div style="font-size:10px;color:var(--amb);margin-top:2px">Target: 220g</div></div>'+
+  '<div style="background:var(--card2);border-radius:10px;padding:11px;text-align:center"><div style="font-family:\'Barlow Condensed\',sans-serif;font-size:22px;font-weight:900;color:var(--g)">4</div><div style="font-size:9px;color:var(--dim);font-family:monospace">SESSIONS</div><div style="font-size:10px;color:var(--dim);margin-top:2px">Days 1-4 complete</div></div>'+
+  '<div style="background:var(--card2);border-radius:10px;padding:11px;text-align:center"><div style="font-family:\'Barlow Condensed\',sans-serif;font-size:22px;font-weight:900;color:var(--teal)">39.5"</div><div style="font-size:9px;color:var(--dim);font-family:monospace">WAIST</div><div style="font-size:10px;color:var(--dim);margin-top:2px">Held steady</div></div>'+
+  '</div>'+
+  '<div style="padding:11px 13px;background:var(--card2);border-radius:10px;font-size:11px;line-height:1.7;color:var(--tx);margin-bottom:8px">'+
+  '<div style="color:var(--g);font-size:10px;font-family:monospace;letter-spacing:1px;margin-bottom:6px">COACH SUMMARY</div>'+
+  'Week 6 was the hardest training week you\'ve had in years — four full resistance sessions including a barbell RDL that confirmed your powerlifting motor patterns are still intact. The scale is up 0.6 lbs but waist held at 39.5" and chest/thighs gained circumference. <b>That\'s recomposition working.</b> May 15 was your best nutrition day yet: 200g protein, fat under target, best carb day all week simultaneously. Deload starts Monday — by Sunday you\'ll very likely be at your lowest weight yet.</div>'+
+  '<div style="padding:10px 12px;background:rgba(200,245,96,.07);border:1px solid rgba(200,245,96,.2);border-radius:9px;font-size:10px;color:var(--g)">📋 <b>Deload focus:</b> 50% volume every session. Sleep above everything. Buy K2 + Omega-3 this weekend. Sunday check-in with Hume data + measurements.</div></div>'+
+  '<div class="card"><div class="ct">📊 8-WEEK RECOMP (Mar 20 → May 15)</div>'+
+  '<div class="g2"><div style="background:var(--card2);border-radius:10px;padding:11px"><div style="color:var(--g);font-size:10px;font-family:monospace;margin-bottom:7px">BODY CHANGES</div>'+
+  '<div style="font-size:11px;color:var(--tx);line-height:1.9">⚖️ Weight: 226.1 → 217 lbs <span style="color:var(--g)">(-9.1 lbs)</span><br>📏 Waist: 41.5" → 39.5" <span style="color:var(--g)">(-2")</span><br>💪 Arms: 13.5" → 14" <span style="color:var(--g)">(+0.5")</span><br>📊 Body Fat: ~23% → 22.1%<br>🏋️ Barbell RDL: Week 6 debut</div></div>'+
+  '<div style="background:var(--card2);border-radius:10px;padding:11px"><div style="color:var(--g);font-size:10px;font-family:monospace;margin-bottom:7px">90-DAY PACE</div>'+
+  '<div style="font-size:11px;color:var(--tx);line-height:1.9">🎯 Weight: On track ✅<br>💪 Lean mass: On track ✅<br>📏 Waist: Slight plateau ⚠️<br>🩸 Blood retest: Aug 2026<br>📸 Next photos: Week 8 (May 28)</div></div></div></div>';
+},
+
+body:function(){
+  return hd('📊','BODY COMP','9-week trend · Sunday measurements only going forward')+
+  '<div class="g4">'+sc('Weight','217','lbs','↓ -9.1 lbs total')+sc('Body Fat','22.1%','','Target: 18-19%')+sc('Lean Mass','160.8','lbs','↑ Target: 163-165','var(--g)')+sc('Waist','39.5"','','↓ Deload will help','var(--amb)')+'</div>'+
+  '<div class="ag">ℹ️ <b>Measurement protocol:</b> Sunday mornings only going forward — after waking, after bathroom, before eating. Same conditions every week = accurate trend data. Friday measurements include training water/glycogen noise.</div>'+
+  '<div class="card"><div class="ct">WEIGHT TREND (lbs)</div><div class="cw"><canvas id="wc2"></canvas></div></div>'+
+  '<div class="card"><div class="ct">WAIST ↓ vs ARMS ↑ — divergence = recomp working</div><div class="cw"><canvas id="mc3"></canvas></div></div>'+
+  '<div class="card"><div class="ct">FULL MEASUREMENT HISTORY</div><div style="overflow-x:auto"><table class="ht"><thead><tr><th>Date</th><th>Weight</th><th>Waist</th><th>L Arm</th><th>R Arm</th><th>Chest</th><th>Hips</th><th>L Thigh</th><th>R Thigh</th></tr></thead><tbody>'+
+  [['3/20','226.1','41.5"','13.5"','13.5"','45"','45.25"','26"','25.5"'],
+   ['4/8','222.5','40.5"','13.75"','13.75"','43.75"','44.4"','25.25"','25"'],
+   ['4/24','218','40"','14"','14"','44"','44"','24.75"','24.75"'],
+   ['5/1','217','39.5"','14"','14"','44.5"','44"','24.5"','24.5"'],
+   ['5/8','216.4','39.5"','14"','14"','44.5"','44"','24.5"','24.5"'],
+   ['5/15*','217','39.5"','14"','14"','45"','44"','25"','25"']].map(function(r,i){
+    return '<tr'+(i===5?' style="font-weight:600"':'')+'><td style="color:var(--g)">'+r[0]+'</td>'+r.slice(1).map(function(c){return '<td>'+c+'</td>'}).join('')+'</tr>';
+  }).join('')+'</tbody></table></div><div style="font-size:9px;color:var(--dim);font-family:monospace;margin-top:6px">*May 15 = Friday measurement (training water — not official). Sunday May 18 is the official Week 7 number.</div></div>'+
+  '<div class="card"><div class="ct">90-DAY TARGETS (May 10 → Aug 8, 2026)</div><div class="tg">'+
+  [{l:'Weight',n:'217 lbs',t30:'213',t60:'210',t90:'206 lbs'},
+   {l:'Body Fat',n:'22.1%',t30:'21%',t60:'19.5%',t90:'18-19%'},
+   {l:'Waist',n:'39.5"',t30:'38.5"',t60:'37.5"',t90:'36-37"'},
+   {l:'Lean Mass',n:'160.8 lbs',t30:'161.5',t60:'162.5',t90:'163-165'},
+   {l:'Arms',n:'14"',t30:'14.25"',t60:'14.5"',t90:'15"'},
+   {l:'Visc. Fat',n:'10',t30:'9',t60:'8',t90:'7-8'}].map(function(t){
+    return '<div class="tc"><div class="tl">'+t.l.toUpperCase()+'</div><div class="tn">'+t.n+'</div>'+
+    '<div class="tr2"><span style="font-size:8px;color:var(--dim);font-family:monospace">30d</span><span style="font-size:8px;font-family:monospace;font-weight:700;color:var(--amb)">'+t.t30+'</span></div>'+
+    '<div class="tr2"><span style="font-size:8px;color:var(--dim);font-family:monospace">60d</span><span style="font-size:8px;font-family:monospace;font-weight:700;color:var(--blue)">'+t.t60+'</span></div>'+
+    '<div class="tr2"><span style="font-size:8px;color:var(--dim);font-family:monospace">90d</span><span style="font-size:8px;font-family:monospace;font-weight:700;color:var(--g)">'+t.t90+'</span></div></div>';
+  }).join('')+'</div></div>';
+},
+
+blood:function(){
+  return hd('🩸','BLOOD WORK','Rythm Health · Apr 25, 2026 · Tap any marker for full details')+
+  '<div class="ag">💡 Tap any biomarker card for a full breakdown — what it means, your result, and exactly how to fix it.</div>'+
+  '<div class="g2" style="margin-bottom:11px">'+
+  '<div style="background:var(--card);border:1px solid rgba(255,85,102,.35);border-radius:11px;padding:11px"><div style="font-size:8px;color:var(--red);font-family:monospace;letter-spacing:1px;margin-bottom:7px">🔴 NEEDS ACTION</div>'+BM.filter(function(b){return b.s==='red'}).map(function(b){return '<div style="display:flex;gap:6px;margin-bottom:6px;align-items:flex-start"><span style="width:5px;height:5px;min-width:5px;border-radius:50%;background:var(--red);margin-top:3px;display:inline-block"></span><span style="font-size:10px;line-height:1.4"><b>'+b.n+'</b>: '+b.v+' '+b.u+'</span></div>'}).join('')+'</div>'+
+  '<div style="background:var(--card);border:1px solid rgba(255,160,64,.35);border-radius:11px;padding:11px"><div style="font-size:8px;color:var(--amb);font-family:monospace;letter-spacing:1px;margin-bottom:7px">🟡 WATCH & OPTIMIZE</div>'+BM.filter(function(b){return b.s==='amber'}).map(function(b){return '<div style="display:flex;gap:6px;margin-bottom:6px;align-items:flex-start"><span style="width:5px;height:5px;min-width:5px;border-radius:50%;background:var(--amb);margin-top:3px;display:inline-block"></span><span style="font-size:10px;line-height:1.4"><b>'+b.n+'</b>: '+b.v+' '+b.u+'</span></div>'}).join('')+'</div></div>'+
+  '<div class="bmg">'+BM.map(function(b,i){
+    var inR=b.v>=b.lo&&b.v<=b.hi,c=scol(b.s),p=Math.min(100,Math.max(0,((b.v-b.lo*.4)/(b.hi*1.6-b.lo*.4))*100));
+    return '<div class="bmc clk" style="border:1px solid '+(inR?'var(--mid)':c+'44')+'" onclick="openBM('+i+')">'+
+      '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px">'+
+      '<div><div class="bmn">'+b.ic+' '+b.n+'</div><div class="bmv" style="color:'+c+'">'+b.v+' <span style="font-size:8px;color:var(--dim);font-weight:400">'+b.u+'</span></div></div>'+
+      pill(b.s==='red'?'LOW':b.s==='amber'?'WATCH':'OK',c)+'</div>'+
+      '<div class="bbar"><div class="bbf" style="width:'+p+'%;background:'+c+'"></div></div>'+
+      '<div style="display:flex;justify-content:space-between;margin-bottom:3px">'+
+      '<span style="font-size:8px;color:var(--dim);font-family:monospace">Target: '+b.lo+'–'+b.hi+'</span>'+
+      '<span style="font-size:8px;font-family:monospace;color:'+(inR?'var(--g)':c)+'">'+(inR?'✓ In range':'✗ Out of range')+'</span></div>'+
+      '<div style="font-size:9px;color:var(--dim);line-height:1.4">'+b.note+'</div>'+
+      '<div class="ch">Tap for full analysis →</div></div>';
+  }).join('')+'</div>';
+},
+
+food:function(){
+  var t=tots(),tg=tgt();
+  var avgP=macH.length?Math.round(macH.reduce(function(a,d){return a+d.p},0)/macH.length):0;
+  var avgC=macH.length?Math.round(macH.reduce(function(a,d){return a+d.cal},0)/macH.length):0;
+  return hd('🍽️','NUTRITION','Today\'s log · Macro history · Trends')+
+  '<div class="synrow"><span style="font-size:9px;color:var(--dim);font-family:monospace">Sheets sync</span>'+
+  '<button class="synbtn" onclick="synFL()">↻ Sync from Sheets</button>'+
+  '<span style="font-size:9px;font-family:monospace;color:'+(synSt.fl&&synSt.fl.includes('✅')?'var(--g)':'var(--dim)')+'">'+( synSt.fl||'')+'</span></div>'+
+  '<div class="tgl"><button class="tglb '+(dayT==='training'?'on':'')+'" onclick="setDT(\'training\')">TRAINING DAY</button>'+
+  '<button class="tglb '+(dayT==='rest'?'on':'')+'" onclick="setDT(\'rest\')">REST DAY</button></div>'+
+  '<div class="ms">'+
+  '<div class="msc"><div class="msv" style="color:'+(t.cal>tg.cal?'var(--red)':t.cal>tg.cal*.85?'var(--g)':'var(--amb)')+'">'+Math.round(t.cal)+'</div><div class="msl">CALORIES</div><div style="font-size:9px;color:var(--dim);margin-top:2px">'+Math.round((t.cal/tg.cal)*100)+'% of '+tg.cal+'</div></div>'+
+  '<div class="msc"><div class="msv" style="color:'+(t.p>=tg.p?'var(--g)':t.p>=tg.p*.8?'var(--amb)':'var(--red)')+'">'+Math.round(t.p)+'g</div><div class="msl">PROTEIN</div><div style="font-size:9px;color:var(--dim);margin-top:2px">'+Math.round((t.p/tg.p)*100)+'% of '+tg.p+'g</div></div>'+
+  '<div class="msc"><div class="msv" style="color:var(--amb)">'+Math.round(t.c)+'g</div><div class="msl">CARBS</div><div style="font-size:9px;color:var(--dim);margin-top:2px">'+Math.round((t.c/tg.c)*100)+'% of '+tg.c+'g</div></div>'+
+  '<div class="msc"><div class="msv" style="color:'+(t.fat>tg.fat+15?'var(--red)':t.fat>tg.fat?'var(--amb)':'var(--g)')+'">'+Math.round(t.fat)+'g</div><div class="msl">FAT</div><div style="font-size:9px;color:var(--dim);margin-top:2px">'+Math.round((t.fat/tg.fat)*100)+'% of '+tg.fat+'g</div></div>'+
+  '</div>'+
+  '<div class="card"><div class="ct">REMAINING TODAY</div>'+
+  [{l:'Calories',rem:tg.cal-Math.round(t.cal),tot:tg.cal,c:'var(--g)'},
+   {l:'Protein',rem:tg.p-Math.round(t.p),tot:tg.p,u:'g',c:'var(--blue)'},
+   {l:'Carbs',rem:tg.c-Math.round(t.c),tot:tg.c,u:'g',c:'var(--amb)'},
+   {l:'Fat',rem:tg.fat-Math.round(t.fat),tot:tg.fat,u:'g',c:'var(--pink)'}].map(function(r){
+    var u=r.u||'';
+    return '<div class="mr"><div class="mrh"><span class="mrl">'+r.l+'</span>'+
+      '<span class="mrv" style="color:'+(r.rem<0?'var(--red)':r.c)+'">'+(r.rem<0?'Over by '+Math.abs(Math.round(r.rem)):Math.round(r.rem))+u+' '+(r.rem<0?'⚠':'remaining')+'</span></div>'+
+      '<div class="mbar"><div class="mbf" style="width:'+Math.min(100,((r.tot-Math.max(r.rem,0))/r.tot)*100)+'%;background:'+(r.rem<0?'var(--red)':r.c)+'"></div></div></div>';
+  }).join('')+'</div>'+
+  '<div class="ag">📸 <b>Food logging happens through Claude.</b> Send meal photos in your conversation — macros are estimated and logged to the Master Sheet automatically. Sync below to see today\'s data.</div>'+
+  '<div style="text-align:center;margin-bottom:11px"><a href="https://docs.google.com/spreadsheets/d/1C9mligwA3iFW-7rvjzgVLuecBKImDcKYdmYUS2G5vVA/edit" target="_blank" style="background:rgba(200,245,96,.12);border:1px solid rgba(200,245,96,.25);color:var(--g);border-radius:7px;padding:9px 18px;font-size:11px;font-weight:600;text-decoration:none;display:inline-block">📊 Open Daily Macro & Health Log →</a></div>'+
+  '<div class="card"><div class="ct">MACRO HISTORY — tap any row</div>'+
+  '<div class="synrow"><span style="font-size:9px;color:var(--dim);font-family:monospace">Macro log</span>'+
+  '<button class="synbtn" onclick="synML()">↻ Sync from Sheets</button>'+
+  '<span style="font-size:9px;font-family:monospace;color:'+(synSt.ml&&synSt.ml.includes('✅')?'var(--g)':'var(--dim)')+'">'+( synSt.ml||'')+'</span></div>'+
+  '<div class="mhr hd"><span>DATE</span><span>CAL</span><span>PROT</span><span>CARBS</span><span>FAT</span><span>GRD</span></div>'+
+  (macH.length?macH.map(function(d,i){var g=gd(d),gco=gc(g);return '<div class="mhr dt" onclick="openMD('+i+')">'+
+    '<span style="color:var(--g)">'+d.date+'</span>'+
+    '<span style="color:'+(Math.abs(d.cal-2400)<200?'var(--g)':'var(--amb)')+'">'+d.cal+'</span>'+
+    '<span style="color:'+(d.p>=200?'var(--g)':d.p>=170?'var(--amb)':'var(--red)')+'">'+d.p+'g</span>'+
+    '<span style="color:'+(d.c>=180?'var(--g)':'var(--dim)')+'">'+d.c+'g</span>'+
+    '<span style="color:'+(d.fat<=85?'var(--g)':d.fat<=100?'var(--amb)':'var(--red)')+'">'+d.fat+'g</span>'+
+    '<div class="gdot" style="background:'+gco+'22;border:1px solid '+gco+'44;color:'+gco+'">'+g+'</div></div>';
+  }).join(''):'<div class="empty">No macro days logged yet.</div>')+'</div>'+
+  '<div class="card"><div class="ct">WEEKLY AVERAGES</div><div class="ms">'+
+  '<div class="msc"><div class="msv" style="color:var(--g)">'+avgC+'</div><div class="msl">AVG CAL</div><div style="font-size:9px;color:var(--dim);margin-top:2px">Target 2,400</div></div>'+
+  '<div class="msc"><div class="msv" style="color:var(--blue)">'+avgP+'g</div><div class="msl">AVG PROTEIN</div><div style="font-size:9px;color:var(--dim);margin-top:2px">Target 220g</div></div>'+
+  '<div class="msc"><div class="msv" style="color:'+(avgP>=200?'var(--g)':'var(--amb)')+'">'+(avgP>=200?'✅':'⚠️')+'</div><div class="msl">200G GOAL</div><div style="font-size:9px;color:var(--dim);margin-top:2px">'+(avgP>=200?'Hitting it':'Not yet')+'</div></div>'+
+  '<div class="msc"><div class="msv" style="color:var(--teal)">'+macH.length+'</div><div class="msl">DAYS LOGGED</div><div style="font-size:9px;color:var(--dim);margin-top:2px">Keep streak</div></div>'+
+  '</div></div>';
+},
+
+workout:function(){
+  return hd('🏋️','WORKOUT LOG','Full session history — logged via Claude conversation')+
+  '<div class="ag">📝 <b>Workouts are logged through Claude.</b> Send your completed workout note after each session — Claude logs it to the Workout Sheet automatically. Sync below to display here.</div>'+
+  '<div class="synrow"><span style="font-size:9px;color:var(--dim);font-family:monospace">Workout data</span>'+
+  '<button class="synbtn" onclick="synWO()">↻ Sync from Sheets</button>'+
+  '<span style="font-size:9px;font-family:monospace;color:'+(synSt.wo&&synSt.wo.includes('✅')?'var(--g)':'var(--dim)')+'">'+( synSt.wo||'')+'</span></div>'+
+  '<div class="card"><div class="ct">ALL SESSIONS</div>'+wlRender()+'</div>';
+},
+
+program:function(){
+  return hd('📋','PROGRAM','Beginner 5-Day Split · Weeks 5-16 · Tap any exercise for coaching notes')+
+  '<div class="aw">⚠️ <b>Week 7 Deload: May 17–23</b> — Same exercises, same weight, HALF the sets. Stop 2 sets short.</div>'+
+  '<div class="ag">💡 Tap any exercise for form cues, progression targets, and current working weights.</div>'+
+  PROG.map(function(d,i){
+    return '<div class="di">'+
+      '<div class="dh '+(openDay===i?'open':'')+'" style="border-color:'+(openDay===i?d.c+'55':d.c+'22')+'" onclick="togDay('+i+')">'+
+      '<div class="dd" style="color:'+d.c+'">'+d.d+'</div>'+
+      '<div class="dil"><div class="dll">'+d.l+'</div><div class="dlc">'+d.ex.length+' exercises</div></div>'+
+      '<div style="color:var(--dim);font-size:12px;transition:transform .2s;'+(openDay===i?'transform:rotate(180deg)':'')+'">▾</div></div>'+
+      '<div class="dbody '+(openDay===i?'open':'')+'" style="border-color:'+d.c+'44">'+
+      d.ex.map(function(ex,j){return '<div class="dex clk" onclick="openEX('+i+','+j+')"><span class="ddot" style="background:'+d.c+'"></span><span style="flex:1;font-size:10px;color:var(--tx)">'+ex.n+'</span><span style="font-size:8px;color:var(--dim);font-family:monospace">'+ex.s+'×'+ex.r+'</span><span style="color:var(--dim);margin-left:6px;font-size:9px">→</span></div>';}).join('')+
+      '</div></div>';
+  }).join('');
+},
+
+peptides:function(){
+  return hd('💉','PEPTIDES & Rx','Prescriptions · Supplements · Protocol Tools')+
+  '<div class="rxc" style="border:1px solid rgba(64,204,187,.4)">'+
+  '<div class="rxh"><div class="rxi" style="background:rgba(64,204,187,.15);border:1px solid rgba(64,204,187,.3)">💉</div>'+
+  '<div style="flex:1"><div class="rxn" style="color:var(--teal)">RETATRUTIDE</div><div class="rxs">GLP-1/GIP/Glucagon · Eli Lilly · 20 units weekly SC</div></div>'+pill('✅ ACTIVE','#40ccbb')+'</div>'+
+  [['Mechanism','Triple hormone receptor agonist — fat oxidation, appetite suppression, insulin sensitivity'],
+   ['Last Dose','May 11, 2026 · Next: ~May 18, 2026'],
+   ['Vial Math','20mg + 2mL bac water = 10mg/mL · 20 units = 0.2mL = 2mg · 10 doses/vial'],
+   ['Post-Meal Note','GLP-1 vagus nerve effect causes drowsiness after eating — normal. Walk 5-10 min after dinner.'],
+   ['⚠ Urine Note','Foamy urine noted May 15 — cleared after 60 sec (turbulence, not proteinuria). Add urine protein test to next Rythm panel.']].map(function(x){return '<div class="rxf'+(x[0].startsWith('⚠')?' w':'')+'"><div class="rxfk">'+x[0].toUpperCase()+'</div><div class="rxfv">'+x[1]+'</div></div>'}).join('')+'</div>'+
+  '<div class="rxc" style="border:1px solid rgba(170,102,255,.4)">'+
+  '<div class="rxh"><div class="rxi" style="background:rgba(170,102,255,.15);border:1px solid rgba(170,102,255,.3)">💊</div>'+
+  '<div style="flex:1"><div class="rxn" style="color:var(--purple)">ENCLOMIPHENE</div><div class="rxs">SERM · 12.5mg daily · Olympia Pharmaceuticals</div></div>'+pill('⏳ FINISHING','#ffa040')+'</div>'+
+  [['Results','Total T: 791 ng/dL ✅ · Free T: 162.68 pg/mL ✅'],
+   ['Status','~6 doses remaining as of May 14 → finishing ~May 19-20'],
+   ['Post-Stop','Natural T baseline in June Rythm panel. Tell Dr. Cole so he has context.'],
+   ['⚠ Label Error','Bottle says SARM — incorrect. Should say SERM. Confirm with Dr. Cole.']].map(function(x){return '<div class="rxf'+(x[0].startsWith('⚠')?' w':'')+'"><div class="rxfk">'+x[0].toUpperCase()+'</div><div class="rxfv">'+x[1]+'</div></div>'}).join('')+'</div>'+
+  '<div class="card"><div class="ct">SUPPLEMENT STACK — tap any item</div>'+
+  '<div class="ag" style="margin-bottom:9px">💡 Tap any supplement for mechanism, evidence, and your specific context.</div>'+
+  SUPP.map(function(s,i){
+    var c=s.s==='active'?'var(--g)':s.s==='missing'?'var(--red)':'var(--amb)';
+    var bd=s.s==='active'?'✅ ACTIVE':s.s==='missing'?'❌ MISSING — URGENT':'⚡ CONSIDER';
+    var bc=s.s==='active'?'#c8f560':s.s==='missing'?'#ff5566':'#ffa040';
+    return '<div class="si" onclick="openSU('+i+')" style="border-color:'+(s.s==='missing'?'rgba(255,85,102,.25)':s.s==='consider'?'rgba(255,160,64,.2)':'transparent')+'">'+
+      '<div class="sh2"><div><div class="sn">'+s.ic+' '+s.n+'</div><div class="sm">'+s.m+'</div></div>'+pill(bd,bc)+'</div>'+
+      '<div style="font-size:9px;color:var(--dim);line-height:1.4;margin-top:2px">'+s.nt+'</div>'+
+      '<div class="ch">Tap for full breakdown →</div></div>';
+  }).join('')+'</div>'+
+  '<div class="card"><div class="ct">⚗️ PROTOCOL TOOLS</div>'+
+  '<div style="font-size:10px;font-weight:600;color:var(--g);margin-bottom:8px;letter-spacing:1px">💉 DOSE TRACKER — RETATRUTIDE</div>'+
+  '<div class="ptg" style="margin-bottom:12px">'+
+  [['20 units','DOSE/INJECTION'],['0.2 mL','VOLUME/DOSE'],['2 mg','ACTIVE DOSE'],['May 18','NEXT DOSE']].map(function(x){
+    return '<div class="pts"><div class="ptv" style="color:var(--teal)">'+x[0]+'</div><div class="ptl">'+x[1]+'</div></div>';
+  }).join('')+'</div>'+
+  '<div style="background:var(--card2);border-radius:9px;padding:10px;margin-bottom:12px">'+
+  '<div style="font-size:9px;color:var(--dim);font-family:monospace;margin-bottom:7px">RECENT INJECTIONS</div>'+
+  [['May 11, 2026','20 units','✅ On schedule'],['May 4, 2026','20 units','✅ On schedule'],['Apr 27, 2026','20 units','✅ On schedule']].map(function(x){
+    return '<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--mid);font-size:10px"><span style="color:var(--g);font-family:monospace">'+x[0]+'</span><span>'+x[1]+'</span><span style="color:var(--dim)">'+x[2]+'</span></div>';
+  }).join('')+'</div>'+
+  '<div style="font-size:10px;font-weight:600;color:var(--g);margin-bottom:8px;letter-spacing:1px">🧪 VIAL TRACKER — ENCLOMIPHENE</div>'+
+  '<div style="background:var(--card2);border-radius:9px;padding:12px;margin-bottom:12px">'+
+  '<div style="font-size:9px;color:var(--amb);font-family:monospace;margin-bottom:5px">~6 DOSES REMAINING · FINISHING ~MAY 19-20</div>'+
+  '<div style="background:var(--mid);border-radius:4px;height:8px;margin-bottom:5px"><div style="background:var(--amb);height:8px;border-radius:4px;width:6%"></div></div>'+
+  '<div style="font-size:9px;color:var(--dim);font-family:monospace">After final dose: Monitor June Rythm panel for natural T baseline</div></div>'+
+  '<div style="font-size:10px;font-weight:600;color:var(--g);margin-bottom:8px;letter-spacing:1px">📉 HALF-LIFE CURVE — RETATRUTIDE</div>'+
+  '<div style="background:var(--card2);border-radius:9px;padding:12px;margin-bottom:12px">'+
+  '<div style="font-size:9px;color:var(--dim);font-family:monospace;margin-bottom:8px">Active level since May 11 injection (half-life ~6 days)</div>'+
+  '<div class="cw-sm"><canvas id="hlc"></canvas></div>'+
+  '<div style="display:flex;justify-content:space-between;margin-top:6px;font-size:8px;color:var(--dim);font-family:monospace">'+
+  '<span>May 11</span><span>May 14</span><span>May 17</span><span>May 18 (next)</span></div></div>'+
+  '<div style="font-size:10px;font-weight:600;color:var(--g);margin-bottom:8px;letter-spacing:1px">🧮 RECONSTITUTION CALCULATOR</div>'+
+  '<div style="background:var(--card2);border-radius:9px;padding:12px">'+
+  '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px">'+
+  '<div><label class="flab">VIAL SIZE (mg)</label><input id="rc-v" type="number" value="20"></div>'+
+  '<div><label class="flab">BAC WATER (mL)</label><input id="rc-w" type="number" value="2"></div>'+
+  '<div><label class="flab">DESIRED DOSE (mg)</label><input id="rc-d" type="number" value="2"></div></div>'+
+  '<button class="abn" onclick="calcRC()" style="margin-bottom:10px">CALCULATE →</button>'+
+  '<div id="rc-r" style="background:var(--bg);border-radius:8px;padding:10px;font-size:10px">'+
+  '<div style="color:var(--g);font-weight:600;margin-bottom:6px">YOUR CURRENT PROTOCOL:</div>'+
+  '<div style="font-family:monospace;line-height:1.9">Concentration: <span style="color:var(--g)">10 mg/mL</span><br>Volume: <span style="color:var(--g)">0.2 mL</span><br>Syringe: <span style="color:var(--g)">20 units (U-100)</span><br>Doses/vial: <span style="color:var(--g)">10 doses</span><br>Vial lasts: <span style="color:var(--g)">~10 weeks</span></div></div></div></div>'+
+  '<div class="card"><div class="ct">HORMONE PANEL HISTORY</div>'+
+  '<div style="overflow-x:auto"><table class="ht"><thead><tr><th>Date</th><th>Total T</th><th>Free T</th><th>Estrogen</th><th>Free T3</th><th>Notes</th></tr></thead><tbody>'+
+  '<tr><td style="color:var(--g)">Apr 25 \'26</td><td>791 ng/dL ✅</td><td>162.68 pg/mL ✅</td><td>42.6 pg/mL ⚠️</td><td>3.08 pg/mL ⚠️</td><td>Enclomiphene 12.5mg baseline</td></tr>'+
+  '<tr><td>Jun \'26</td><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td><td>Post-enclomiphene natural T</td></tr>'+
+  '<tr><td>Aug \'26</td><td>TBD</td><td>TBD</td><td>TBD</td><td>TBD</td><td>Full retest target</td></tr>'+
+  '</tbody></table></div></div>';
+},
+
+research:function(){
+  return hd('🔬','RESEARCH LIBRARY','Evidence-based peptide profiles · Tap any card for full details')+
+  '<div class="ag">💡 Tap any card for mechanism, clinical evidence, studies, safety, and your specific context.</div>'+
+  '<div class="g4" style="margin-bottom:12px">'+
+  [['★★★★★','FDA APPROVED'],['★★★★☆','PHASE 2-3'],['★★★☆☆','PRECLINICAL+'],['★★☆☆☆','EARLY']].map(function(x){
+    return '<div style="background:var(--card2);border-radius:10px;padding:10px;text-align:center"><div style="font-size:14px;margin-bottom:4px">'+x[0]+'</div><div style="font-size:8px;color:var(--dim);font-family:monospace">'+x[1]+'</div></div>';
+  }).join('')+'</div>'+
+  RD.map(function(p,i){
+    return '<div class="rcard" onclick="openRD('+i+')">'+
+      '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">'+
+      '<div style="font-size:24px">'+p.ic+'</div>'+
+      '<div style="flex:1;min-width:0">'+
+        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px">'+
+        '<span style="font-family:\'Barlow Condensed\',sans-serif;font-size:17px;font-weight:900;color:var(--tx)">'+p.n+'</span>'+pill(p.tag,p.tc)+'</div>'+
+        '<div style="font-size:9px;color:var(--dim);font-family:monospace">'+p.ev+' · '+p.gl+'</div></div>'+
+      '<div style="text-align:right;flex-shrink:0">'+
+        '<div style="font-size:9px;color:var(--dim);font-family:monospace">Priority</div>'+
+        '<div style="font-size:10px;font-weight:600;margin-top:2px;color:'+(p.pr.startsWith('ON')?'var(--teal)':p.pr.startsWith('HIGH')?'var(--g)':p.pr.startsWith('MEDIUM')?'var(--amb)':'var(--dim)')+'">'+p.pr.split(' —')[0]+'</div></div></div>'+
+      '<div style="font-size:11px;color:var(--dim);line-height:1.5;margin-bottom:5px">'+p.su.substring(0,150)+'...</div>'+
+      '<div class="ch">Tap for full research breakdown →</div></div>';
+  }).join('')+
+  '<div class="card" style="margin-top:11px"><div class="ct">📚 RESEARCH DATABASES</div>'+
+  [['PubMed (NIH)','Peer-reviewed clinical studies','https://pubmed.ncbi.nlm.nih.gov/'],
+   ['ClinicalTrials.gov','Active and completed human trials','https://clinicaltrials.gov/'],
+   ['Full Research Document','Complete library in Google Drive','https://docs.google.com/document/d/17-xZQvZv_SPQXrh5GE2zDfcZO2CsO8kOrELwC6ojvmk/edit']].map(function(x){
+    return '<a href="'+x[2]+'" target="_blank" style="display:flex;align-items:center;justify-content:space-between;padding:9px 11px;background:var(--card2);border-radius:9px;margin-bottom:7px;text-decoration:none"><div><div style="color:var(--g);font-size:11px;font-weight:600">'+x[0]+'</div><div style="color:var(--dim);font-size:9px;margin-top:2px">'+x[1]+'</div></div><span style="color:var(--dim)">→</span></a>';
+  }).join('')+'</div>';
+},
+
+supps:function(){
+  var grades={A:'var(--g)','A-':'var(--g)','B+':'var(--blue)',B:'var(--blue)','C+':'var(--amb)',C:'var(--amb)',D:'var(--red)','?':'var(--dim)'};
+  return hd('💊','SUPPLEMENT QUALITY','Label analysis · Ingredient grading · Curated database')+
+  '<div class="ag">💡 Upload any supplement label photo and say "grade this supplement" — Claude will analyze ingredients, dose, form, and certification and add it here. Tap any card for full breakdown.</div>'+
+  '<div class="g4" style="margin-bottom:12px">'+
+  [['A','Best in class'],['B+','Good quality'],['B','Acceptable'],['C+','Weak']].map(function(x){
+    return '<div style="background:var(--card2);border-radius:10px;padding:10px;text-align:center"><div style="font-family:\'Barlow Condensed\',sans-serif;font-size:22px;font-weight:900;color:'+(grades[x[0]]||'var(--dim)')+'">'+x[0]+'</div><div style="font-size:8px;color:var(--dim);font-family:monospace;margin-top:3px">'+x[1]+'</div></div>';
+  }).join('')+'</div>'+
+  '<div style="display:flex;flex-direction:column;gap:9px">'+
+  SQ.map(function(s,i){
+    var gc=grades[s.grade]||'var(--dim)';
+    return '<div class="clk" onclick="openSQ('+i+')" style="background:var(--card);border:1px solid var(--mid);border-radius:13px;padding:13px">'+
+      '<div style="display:flex;align-items:center;gap:10px;margin-bottom:7px">'+
+      '<div style="font-size:22px">'+s.ic+'</div>'+
+      '<div style="flex:1;min-width:0">'+
+        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:2px">'+
+        '<span style="font-family:\'Barlow Condensed\',sans-serif;font-size:16px;font-weight:900;color:var(--tx)">'+s.n+'</span>'+
+        pill(s.tag,s.tc)+'</div>'+
+        '<div style="font-size:9px;color:var(--dim);font-family:monospace">'+s.brand+'</div></div>'+
+      '<div style="text-align:center;flex-shrink:0">'+
+        '<div style="font-family:\'Barlow Condensed\',sans-serif;font-size:28px;font-weight:900;color:'+gc+'">'+s.grade+'</div>'+
+        (s.score>0?'<div style="font-size:8px;color:var(--dim);font-family:monospace">'+s.score+'/100</div>':'<div style="font-size:8px;color:var(--dim);font-family:monospace">PENDING</div>')+'</div></div>'+
+      (s.score>0?'<div style="background:var(--mid);border-radius:3px;height:4px;margin-bottom:8px"><div style="background:'+gc+';height:4px;border-radius:3px;width:'+s.score+'%"></div></div>':'')+
+      '<div style="font-size:10px;color:var(--dim);line-height:1.5;margin-bottom:5px">'+s.verdict.substring(0,100)+'...</div>'+
+      '<div class="ch">Tap for full ingredient breakdown →</div></div>';
+  }).join('')+'</div>'+
+  '<div class="card" style="margin-top:11px">'+
+  '<div class="ct">📋 WHAT TO LOOK FOR</div>'+
+  [['✅','Third party cert (NSF, USP, Informed Sport)'],['✅','All ingredients listed with exact mg amounts'],['✅','Form specified (bisglycinate, not just magnesium)'],['✅','Dose matches clinical research thresholds'],['❌','Proprietary blends with hidden doses'],['❌','Magnesium oxide, zinc oxide, vitamin D2'],['❌','Artificial colors (FD&C Red 40, Blue 1, Yellow 5)'],['❌','Titanium dioxide'],['❌','Fish oil without specifying EPA/DHA content']].map(function(x){
+    return '<div style="display:flex;align-items:center;gap:9px;padding:6px 0;border-bottom:1px solid var(--mid);font-size:11px"><span>'+x[0]+'</span><span style="color:var(--tx)">'+x[1]+'</span></div>';
+  }).join('')+'</div>'+
+  '<div style="text-align:center;margin-top:11px"><a href="https://docs.google.com/document/d/1USLXNBCzJ_nTZAl7U1-eJ_Il_LaSMuAa60EdgFFY3BE/edit" target="_blank" style="background:rgba(200,245,96,.12);border:1px solid rgba(200,245,96,.25);color:var(--g);border-radius:7px;padding:9px 18px;font-size:11px;font-weight:600;text-decoration:none;display:inline-block">📄 Open Full Supplement Library →</a></div>';
+},
+
+journal:function(){
+  var cats={Physical:'#ff5566',Sleep:'#4488ff',Nutrition:'#ffa040',Training:'#c8f560',Supplement:'#40ccbb',Mood:'#ff6688',Medical:'#ff5566',General:'#6060a0'};
+  return hd('📓','JOURNAL','Daily coaching notes — extracted from Claude conversation')+
+  '<div class="ag">💬 <b>Journal entries are captured through your Claude conversation.</b> Energy levels, sleep quality, soreness, side effects, and observations are logged automatically during your daily check-ins and stored in the Master Sheet.</div>'+
+  '<div style="text-align:center;margin-bottom:11px"><a href="https://docs.google.com/spreadsheets/d/1C9mligwA3iFW-7rvjzgVLuecBKImDcKYdmYUS2G5vVA/edit" target="_blank" style="background:rgba(200,245,96,.12);border:1px solid rgba(200,245,96,.25);color:var(--g);border-radius:7px;padding:9px 18px;font-size:11px;font-weight:600;text-decoration:none;display:inline-block">📊 Open Daily Health Log →</a></div>'+
+  (jLog.length?'<div style="color:var(--g);font-size:11px;font-weight:600;margin-bottom:8px">RECENT ENTRIES</div>'+jLog.map(function(e){
+    var cc=cats[e.cat]||'#6060a0';
+    return '<div class="je"><div class="jm"><span style="color:var(--g);font-family:monospace;font-size:10px;font-weight:600">'+e.date+'</span>'+pill(e.cat||'General',cc)+(e.energy?'<span style="color:var(--dim);font-size:9px;font-family:monospace">⚡ '+e.energy+'/10</span>':'')+(e.sleep?'<span style="color:var(--dim);font-size:9px;font-family:monospace">💤 '+e.sleep+'h</span>':'')+'</div><div style="font-size:11px;color:var(--tx);line-height:1.6">'+e.text+'</div></div>';
+  }).join(''):'<div class="empty">Journal entries will appear here as your coaching conversation builds history.</div>');
+}
+
+};
+// ── ACTIONS ───────────────────────────────────────────
+// Data entry happens through Claude conversation — no portal forms
+function togDay(i){
+  openDay=openDay===i?null:i;
+  // Update DOM directly without full re-render
+  document.querySelectorAll('.di').forEach(function(el,idx){
+    var dh=el.querySelector('.dh');
+    var db=el.querySelector('.dbody');
+    var arr=el.querySelector('.dh div:last-child');
+    if(!dh||!db)return;
+    var isOpen=idx===openDay;
+    dh.classList.toggle('open',isOpen);
+    db.classList.toggle('open',isOpen);
+    var d=PROG[idx];
+    dh.style.borderColor=isOpen?d.c+'55':d.c+'22';
+    db.style.borderColor=d.c+'44';
+    if(arr)arr.style.transform=isOpen?'rotate(180deg)':'';
+  });
+}
+function setDT(t){dayT=t;go(cur)}
+function setE(n){selE=n;document.querySelectorAll('.eb').forEach(function(b,i){b.classList.toggle('on',i+1===n)})}
+function calcRC(){calcRecon()}
+
+// ── SHEETS SYNC ───────────────────────────────────────
+function fsSh(id,range){
+  return fetch('https://sheets.googleapis.com/v4/spreadsheets/'+id+'/values/'+range+'?key='+AK).then(function(r){return r.ok?r.json():null}).then(function(d){return d?d.values||[]:null}).catch(function(){return null});
+}
+function synML(){
+  synSt.ml='⏳ Syncing...';render();
+  fsSh(SH.ml,'A:N').then(function(rows){
+    if(rows&&rows.length>1){
+      var data=rows.slice(1).filter(function(r){return r[0]&&r[3]}).map(function(r){
+        return{date:r[0],day:r[1]||'',training:r[2]||'',cal:Number(r[3])||0,p:Number(r[4])||0,c:Number(r[5])||0,fat:Number(r[6])||0,grade:r[7]||'',water:r[8]||'',sleepHrs:r[9]||'',sleepQ:r[10]||'',notes:r[11]||''};
+      });
+      if(data.length){macH=data.reverse();svM();synSt.ml='✅ '+data.length+' days';}
+      else synSt.ml='📋 No data yet';
+    }else synSt.ml='⚠️ Check permissions';
+    render();
+  });
+}
+
+function synWO(){
+  synSt.wo='⏳ Syncing...';
+  fsSh(SH.wo,'A:K').then(function(rows){
+    if(rows){
+      shWO=rows.filter(function(r){return r[0]&&/\d+\/\d+/.test(r[0])}).map(function(r){return{date:r[0],day:r[1]||'',ex:r[2]||'',cat:r[3]||'',s1:r[4]||'',s2:r[5]||'',s3:r[6]||'',s4:r[7]||'',w:r[8]||'',rpe:r[9]||'',notes:r[10]||'',fromSheet:true}});
+      synSt.wo='✅ '+shWO.length+' sets';
+    }else{synSt.wo='⚠️ Check permissions'}
+    render();
+  });
+}
+function synFL(){
+  synSt.fl='⏳ Syncing...';
+  fsSh(SH.fl,'A:I').then(function(rows){
+    if(rows){
+      var td=toStr(),tdRows=rows.filter(function(r){return r[0]===td&&r[2]&&r[3]});
+      if(tdRows.length>0){
+        foodLog=tdRows.map(function(r){return{name:r[2]||'',cal:Number(r[3])||0,p:Number(r[4])||0,c:Number(r[5])||0,fat:Number(r[6])||0,notes:r[7]||'',fromSheet:true}});
+        svF();synSt.fl='✅ '+foodLog.length+' items';
+      }else{synSt.fl='📋 No data for today'}
+    }else{synSt.fl='⚠️ Check permissions'}
+    render();
+  });
+}
+
+// ── CHARTS ────────────────────────────────────────────
+function killCharts(){Object.values(charts).forEach(function(c){try{c.destroy()}catch(e){}});charts={}}
+function mkLine(id,labels,datasets,extra){
+  var el=document.getElementById(id);
+  if(!el||!window._chartReady||typeof Chart==='undefined')return;
+  var opts={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:'#242440',titleColor:'#6060a0',bodyColor:'#c8f560',borderColor:'#1e1e38',borderWidth:1}},scales:{x:{grid:{color:'rgba(30,30,56,.7)'},ticks:{color:'#6060a0',font:{size:9,family:'monospace'}}},y:{grid:{color:'rgba(30,30,56,.7)'},ticks:{color:'#6060a0',font:{size:9}}}}};
+  if(extra)Object.assign(opts,extra);
+  charts[id]=new Chart(el,{type:'line',data:{labels:labels,datasets:datasets},options:opts});
+}
+function initCharts(){
+  if(typeof Chart==='undefined'||!window._chartReady)return;
+  // Body Comp charts
+  mkLine('wc2',WD.lb,[{data:WD.vl,borderColor:'#c8f560',backgroundColor:'rgba(200,245,96,.07)',borderWidth:2,fill:true,tension:.35,pointRadius:3,pointBackgroundColor:'#c8f560'}]);
+  mkLine('mc3',MD.lb,[
+    {data:MD.w,borderColor:'#ff5566',backgroundColor:'transparent',borderWidth:2,tension:.35,pointRadius:3,pointBackgroundColor:'#ff5566',label:'Waist'},
+    {data:MD.a,borderColor:'#c8f560',backgroundColor:'transparent',borderWidth:2,tension:.35,pointRadius:3,pointBackgroundColor:'#c8f560',label:'Arm'}
+  ],{plugins:{legend:{display:true,labels:{color:'#9090b0',font:{size:10},boxWidth:8}}}});
+  var hlEl=document.getElementById('hlc');
+  if(hlEl){
+    var days=[0,1,2,3,4,5,6,7];
+    var decay=days.map(function(d){return Math.round(100*Math.pow(.5,d/6)*10)/10});
+    var ptc=days.map(function(d){return d===4?'#c8f560':'#40ccbb'});
+    var ptr=days.map(function(d){return d===4?6:3});
+    charts['hlc']=new Chart(hlEl,{type:'line',data:{labels:['May 11','May 12','May 13','May 14','May 15','May 16','May 17','May 18'],datasets:[{data:decay,borderColor:'#40ccbb',backgroundColor:'rgba(64,204,187,.08)',borderWidth:2,fill:true,tension:.4,pointBackgroundColor:ptc,pointRadius:ptr}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:'#242440',bodyColor:'#40ccbb',borderColor:'#1e1e38',borderWidth:1,callbacks:{label:function(c){return 'Active: '+c.raw+'%'}}}},scales:{x:{grid:{color:'rgba(30,30,56,.7)'},ticks:{color:'#6060a0',font:{size:9,family:'monospace'}}},y:{min:0,max:100,grid:{color:'rgba(30,30,56,.7)'},ticks:{color:'#6060a0',font:{size:9},callback:function(v){return v+'%'}}}}}});
+  }
+  // Bench chart removed — rendered only when canvas exists
+}
+
+// ── NAV & RENDER ──────────────────────────────────────
+function buildNav(){
+  var sn=document.getElementById('snav');
+  if(sn)sn.innerHTML=NAV.map(function(n){return '<button class="nb'+(n.id===cur?' on':'')+'" onclick="go(\''+n.id+'\')">'+n.i+' '+n.l+'</button>'}).join('');
+  var bb=document.getElementById('botbar');
+  if(bb)bb.innerHTML=NAV.map(function(n){return '<button class="bb'+(n.id===cur?' on':'')+'" onclick="go(\''+n.id+'\')"><div class="bb-bar"></div><div class="bb-i">'+n.i+'</div><div class="bb-l">'+n.l+'</div></button>'}).join('');
+}
+function render(){
+  var mc=document.getElementById('mc');
+  if(!mc)return;
+  mc.innerHTML=PAGES[cur]?PAGES[cur]():'';
+  mc.scrollTop=0;
+  killCharts();
+  loadChartJS(function(){setTimeout(initCharts,50)});
+}
+function go(id){cur=id;openDay=null;buildNav();render()}
+
+// ── INIT ──────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded',function(){
+  buildNav();
+  render();
+  setTimeout(function(){
+    synWO();
+    synFL();
+  },1200);
+});
+// Backup init in case DOMContentLoaded already fired
+if(document.readyState==='complete'||document.readyState==='interactive'){
+  setTimeout(function(){
+    if(!document.getElementById('snav').innerHTML){
+      buildNav();render();
+    }
+  },100);
+}
+</script>
+</body>
+</html>
