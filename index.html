@@ -270,6 +270,7 @@ function loadChartJS(cb){
 // ── CONFIG ────────────────────────────────────────────
 var AK='AIzaSyCC-5I69p1riaTRrul2EQlos6ybl5V1FSo';
 var SH={wo:'1TnDyMKi7KNFMnEuvWsHsqF1JoCjz0dV9cRd_pWSD47s',fl:'1aHDKZJFywCNc8AaU7mGoxpwGCBOBK0vIEkfdstTXw0E',ml:'1C9mligwA3iFW-7rvjzgVLuecBKImDcKYdmYUS2G5vVA'};
+var GAS='https://script.google.com/macros/s/AKfycbwRGagmVw7sFrcSHoOEPV03ls6SvTm2fmt_Flfm0btIIa2yRpIIi_7OqTO3hYIrIPeF/exec';
 
 // ── NAV ───────────────────────────────────────────────
 var NAV=[
@@ -910,6 +911,27 @@ food:function(){
   }).join('')+'</div>'+
   '<div class="ag">📸 <b>Food logging happens through Claude.</b> Send meal photos in your conversation — macros are estimated and logged to the Master Sheet automatically. Sync below to see today\'s data.</div>'+
   '<div style="text-align:center;margin-bottom:11px"><a href="https://docs.google.com/spreadsheets/d/1C9mligwA3iFW-7rvjzgVLuecBKImDcKYdmYUS2G5vVA/edit" target="_blank" style="background:rgba(200,245,96,.12);border:1px solid rgba(200,245,96,.25);color:var(--g);border-radius:7px;padding:9px 18px;font-size:11px;font-weight:600;text-decoration:none;display:inline-block">📊 Open Daily Macro & Health Log →</a></div>'+
+  '<div class="form-box"><div class="ct">📝 LOG DAY → SHEETS</div>'+
+  '<div class="fg4" style="margin-bottom:6px">'+
+  '<div><label class="flab">DATE</label><input id="ld-date" value="'+toStr()+'"></div>'+
+  '<div><label class="flab">DAY</label><input id="ld-day" value="'+dow()+'"></div>'+
+  '<div><label class="flab">TRAINING</label><select id="ld-training">'+
+    '<option value="Y"'+(dayT==='training'?' selected':'')+'>Y — Training</option>'+
+    '<option value="N"'+(dayT==='rest'?' selected':'')+'>N — Rest</option>'+
+  '</select></div>'+
+  '<div><label class="flab">WATER (L)</label><input id="ld-water" type="number" step="0.5" placeholder="0"></div></div>'+
+  '<div class="fg4" style="margin-bottom:6px">'+
+  '<div><label class="flab">CALORIES</label><input id="ld-cal" type="number" placeholder="0"'+(t.cal?' value="'+Math.round(t.cal)+'"':'')+' ></div>'+
+  '<div><label class="flab">PROTEIN (g)</label><input id="ld-p" type="number" placeholder="0"'+(t.p?' value="'+Math.round(t.p)+'"':'')+' ></div>'+
+  '<div><label class="flab">CARBS (g)</label><input id="ld-c" type="number" placeholder="0"'+(t.c?' value="'+Math.round(t.c)+'"':'')+' ></div>'+
+  '<div><label class="flab">FAT (g)</label><input id="ld-fat" type="number" placeholder="0"'+(t.fat?' value="'+Math.round(t.fat)+'"':'')+' ></div></div>'+
+  '<div class="fg2" style="margin-bottom:6px">'+
+  '<div><label class="flab">SLEEP HRS</label><input id="ld-sleep" type="number" step="0.5" placeholder="—"></div>'+
+  '<div><label class="flab">SLEEP QUALITY</label><select id="ld-sleepq"><option value="">—</option><option>Poor</option><option>Fair</option><option>Good</option><option>Great</option></select></div></div>'+
+  '<div style="margin-bottom:8px"><label class="flab">NOTES</label><textarea id="ld-notes" rows="2" placeholder="Key observations for the day..."></textarea></div>'+
+  '<div style="display:flex;align-items:center;gap:10px">'+
+  '<button class="sbtn" style="max-width:180px" onclick="logDay()">LOG TO SHEETS →</button>'+
+  '<span id="ld-st" style="font-size:10px;font-family:monospace;color:var(--dim)"></span></div></div>'+
   '<div class="card"><div class="ct">MACRO HISTORY — tap any row</div>'+
   '<div class="synrow"><span style="font-size:9px;color:var(--dim);font-family:monospace">Macro log</span>'+
   '<button class="synbtn" onclick="synML()">↻ Sync from Sheets</button>'+
@@ -1162,6 +1184,35 @@ function synFL(){
     }else{synSt.fl='⚠️ Check permissions'}
     render();
   });
+}
+
+function logDay(){
+  var dt=document.getElementById('ld-date').value||toStr();
+  var d={
+    date:dt,
+    day:document.getElementById('ld-day').value||dow(),
+    training:document.getElementById('ld-training').value,
+    calories:Number(document.getElementById('ld-cal').value)||0,
+    protein:Number(document.getElementById('ld-p').value)||0,
+    carbs:Number(document.getElementById('ld-c').value)||0,
+    fat:Number(document.getElementById('ld-fat').value)||0,
+    water:Number(document.getElementById('ld-water').value)||null,
+    sleepHrs:document.getElementById('ld-sleep').value?Number(document.getElementById('ld-sleep').value):null,
+    sleepQ:document.getElementById('ld-sleepq').value||null,
+    notes:document.getElementById('ld-notes').value||''
+  };
+  d.grade=gd({p:d.protein,cal:d.calories,c:d.carbs,fat:d.fat});
+  var st=document.getElementById('ld-st');
+  if(st){st.style.color='var(--amb)';st.textContent='⏳ Logging...';}
+  fetch(GAS,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
+    .then(function(r){return r.text()})
+    .then(function(){
+      if(st){st.style.color='var(--g)';st.textContent='✅ Logged '+dt+' · Grade: '+d.grade;}
+      setTimeout(synML,800);
+    })
+    .catch(function(e){
+      if(st){st.style.color='var(--red)';st.textContent='❌ Failed — '+e.message;}
+    });
 }
 
 // ── CHARTS ────────────────────────────────────────────
