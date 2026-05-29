@@ -229,7 +229,7 @@ textarea{font-family:inherit;font-size:12px;line-height:1.6;resize:vertical}
 <div class="sb">
   <div class="logo">
     <div class="li"><div class="lic">⚡</div><div><div class="lt">APEX COACH</div><div class="ls">PERFORMANCE PORTAL</div></div></div>
-    <div class="up"><div style="font-size:8px;color:var(--dim);font-family:monospace">KYLE BYRAM</div><div style="font-size:10px;color:var(--tx);font-family:monospace">Week 7 · Deload</div></div>
+    <div class="up"><div style="font-size:8px;color:var(--dim);font-family:monospace">KYLE BYRAM</div><div style="font-size:10px;color:var(--tx);font-family:monospace">Week 8 · Done</div></div>
   </div>
   <nav id="snav"></nav>
   <div class="sc-box">
@@ -241,7 +241,7 @@ textarea{font-family:inherit;font-size:12px;line-height:1.6;resize:vertical}
 <div class="mwrap">
   <div class="topbar" id="topbar">
     <div style="display:flex;align-items:center;gap:8px"><div class="lic">⚡</div><span class="lt">APEX COACH</span></div>
-    <span style="font-size:10px;color:var(--dim);font-family:monospace">Kyle · Wk 7</span>
+    <span style="font-size:10px;color:var(--dim);font-family:monospace">Kyle · Wk 8</span>
   </div>
   <div class="main" id="mc"></div>
   <div class="botbar" id="botbar"></div>
@@ -495,12 +495,12 @@ var PROG=[
     {n:'Face Pull',s:'3',r:'15-20',cue:'Pull to forehead. Elbows high. External rotation.',prog:'⚠️ Start 55 lbs. L elbow resolved at 55.'},
     {n:'DB Bicep Curl',s:'3',r:'12-15',cue:'Strict. Supinate at top. Slow negative.',prog:'Start 25/hand. Bump to 30 Set 3.'}]},
   {d:'FRI',l:'Full Body',c:'#ff6688',ex:[
-    {n:'Barbell RDL',s:'3',r:'15',cue:'Hip hinge. Push hips back. Feel hamstrings load.',prog:'Start 95 lbs — first session baseline. Hold here through deload.'},
-    {n:'Machine Chest Press',s:'3',r:'10-12',cue:'Full range. Controlled.',prog:'Start 130 lbs. Target 145×12 before progressing.'},
-    {n:'Single-Arm Cable Row',s:'3',r:'12/side',cue:'Full retraction. Stable core.',prog:'60 lbs. Left side weaker — let it catch up naturally.'},
+    {n:'Barbell RDL',s:'3',r:'12',cue:'Hip hinge. Push hips back. Feel hamstrings load.',prog:'Week 8: 115→135. Self-bumped to 135 Sets 2-3. Low back dominant — brace harder. Next: 135 all sets.'},
+    {n:'BB Chest Press',s:'3',r:'10-12',cue:'Full range. Controlled. Brace forearms.',prog:'Week 8: 135×12/10/14. L shoulder fine. Ready to bump to 145 next week.'},
+    {n:'Single-Arm Cable Row',s:'3',r:'12/side',cue:'Full retraction. Stable core.',prog:'60 lbs. Lats and rear delt engaging. L shoulder working — no pain. Hold here.'},
     {n:'Leg Press (light)',s:'2',r:'20',cue:'60% of Tuesday weight. Conditioning.',prog:'200 lbs. Stay here — this is not a strength set.'},
-    {n:'Plank',s:'3',r:'45 sec',cue:'Posterior pelvic tilt. Glutes squeezed.',prog:'Hit 3×45 sec clean, then add 5 sec/week.'},
-    {n:'Crunch Machine',s:'3',r:'15-20',cue:'Control the negative on every rep.',prog:'Start 165 lbs. Hit 3×20 before returning to 185.'}]},
+    {n:'Plank',s:'3',r:'50 sec',cue:'Posterior pelvic tilt. Glutes squeezed.',prog:'Week 8: 3×50 sec hit. Low back wanted to give Set 3 — pushed through. Next: 55 sec.'},
+    {n:'Crunch Machine',s:'3',r:'20',cue:'Control the negative on every rep.',prog:'Week 8: 3×20 at 165 hit. Target met. Next: return to 185.'}]},
   {d:'SAT',l:'Optional',c:'#ffa040',ex:[
     {n:'Light cardio',s:'—',r:'20-30 min',cue:'Easy pace. Enjoy it.',prog:'Optional.'},
     {n:'Mobility work',s:'—',r:'—',cue:'Focus on tight areas.',prog:'Optional.'}]},
@@ -517,9 +517,18 @@ var macH=JSON.parse(localStorage.getItem('ac_mh')||JSON.stringify([
   {date:'5/12/26',cal:2310,p:200.5,c:128,fat:112.5,notes:'200g+ protein day 2. Fat over — thighs+sausage+80/20 beef.'},
   {date:'5/13/26',cal:2415,p:180.5,c:203,fat:96.5,notes:'Groceries tight. Carbs hit target first time.'},
   {date:'5/14/26',cal:1400,p:130,c:120,fat:50,notes:'Meeting-heavy day. Chicken breast debut.'},
-  {date:'5/15/26',cal:2065,p:200,c:161,fat:68,notes:'Best day of week. 200g protein, fat under target, best carbs.'}
+  {date:'5/15/26',cal:2065,p:200,c:161,fat:68,notes:'Best day of week. 200g protein, fat under target, best carbs.'},
+  {date:'5/30/26',cal:2200,p:195,c:185,fat:68,notes:'Week 8 Day 5 Full Body complete. Week 8 done. RDL self-bumped to 135.'}
 ]));
 var wLog=JSON.parse(localStorage.getItem('ac_wl')||JSON.stringify([
+  // ── WEEK 8 (May 26-30) ──────────────────────────────
+  // FRI May 30 — Full Body Week 8 Complete
+  {date:'5/30/26',day:'FRI',ex:'BB RDL',cat:'Full Body',w:'115-135',s1:'12',s2:'12',s3:'12',rpe:'7',notes:'Self-bumped to 135 Sets 2-3. Low back dominant. Minor L BR tension.'},
+  {date:'5/30/26',day:'FRI',ex:'BB Chest Press',cat:'Full Body',w:'135',s1:'12',s2:'10',s3:'14',rpe:'7',notes:'L shoulder fine. Forearm fatigue. Ready to bump to 145 next week.'},
+  {date:'5/30/26',day:'FRI',ex:'Single-Arm Cable Row',cat:'Full Body',w:'60',s1:'12',s2:'12',s3:'12',rpe:'7',notes:'Lats and rear delt engaging. L shoulder working but no pain.'},
+  {date:'5/30/26',day:'FRI',ex:'Leg Press',cat:'Full Body',w:'200',s1:'20',s2:'20',rpe:'5',notes:'Conditioning sets. Legs 2-3/10 DOMS. Blood flow good.'},
+  {date:'5/30/26',day:'FRI',ex:'Plank',cat:'Core',w:'—',s1:'50s',s2:'50s',s3:'50s',rpe:'8',notes:'Obliques fired. Low back wanted to give Set 3. Pushed through.'},
+  {date:'5/30/26',day:'FRI',ex:'Crunch Machine',cat:'Core',w:'165',s1:'20',s2:'20',s3:'20',rpe:'7',notes:'Feeling in lower back and low abs. Correct stimulus.'},
   // ── DELOAD WEEK 7 (May 17-23) — PRE-FILLED ──────────
   // MON May 19 — Upper Push DELOAD (2 sets each, same weight)
   {date:'5/19/26',day:'MON 🔄DELOAD',ex:'DB Bench Press',cat:'Push',w:'45-50/hand',s1:'12',s2:'12',rpe:'6',notes:'DELOAD: 2 sets only. Same weight as Week 6. Stop here — do NOT add a 3rd set.'},
