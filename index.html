@@ -520,33 +520,32 @@ var macH=JSON.parse(localStorage.getItem('ac_mh')||JSON.stringify([
   {date:'5/15/26',cal:2065,p:200,c:161,fat:68,notes:'Best day of week. 200g protein, fat under target, best carbs.'}
 ]));
 var wLog=JSON.parse(localStorage.getItem('ac_wl')||JSON.stringify([
-  // ── DELOAD WEEK 7 (May 17-23) — PRE-FILLED ──────────
-  // MON May 19 — Upper Push DELOAD (2 sets each, same weight)
+  {date:'5/26/26',day:'MON',ex:'DB Bench Press',cat:'Push',w:'50/hand',s1:'12',s2:'12',s3:'12',rpe:'7',notes:'Up from 45/hand. Stabilizers shaky Set 3. Progressive overload hit.'},
+  {date:'5/26/26',day:'MON',ex:'Incline DB Press',cat:'Push',w:'45/hand',s1:'10',s2:'10',s3:'10',rpe:'7',notes:'Hold weight. Set 2 felt stronger than Set 1.'},
+  {date:'5/26/26',day:'MON',ex:'DB Shoulder Press',cat:'Push',w:'30/hand',s1:'10',s2:'10',s3:'10',rpe:'7',notes:'Up from 25/hand. Good form maintained.'},
+  {date:'5/26/26',day:'MON',ex:'Cable Lateral Raise',cat:'Push',w:'16.5→11/hand',s1:'12',s2:'15',s3:'15',rpe:'8',notes:'First time on cables. Much harder than DB. Reset baseline to 11/hand.'},
+  {date:'5/26/26',day:'MON',ex:'Tricep Rope Pushdown',cat:'Push',w:'44',s1:'15',s2:'15',s3:'15',rpe:'7',notes:'Not ready to jump to 50 yet. Good pump.'},
   {date:'5/19/26',day:'MON 🔄DELOAD',ex:'DB Bench Press',cat:'Push',w:'45-50/hand',s1:'12',s2:'12',rpe:'6',notes:'DELOAD: 2 sets only. Same weight as Week 6. Stop here — do NOT add a 3rd set.'},
   {date:'5/19/26',day:'MON 🔄DELOAD',ex:'Incline DB Press',cat:'Push',w:'45/hand',s1:'10',s2:'10',rpe:'6',notes:'DELOAD: 2 sets only. 45/hand same as Week 6.'},
   {date:'5/19/26',day:'MON 🔄DELOAD',ex:'DB Shoulder Press',cat:'Push',w:'25/hand',s1:'12',s2:'12',rpe:'6',notes:'DELOAD: 2 sets only. 25/hand same as Week 6.'},
   {date:'5/19/26',day:'MON 🔄DELOAD',ex:'Cable Lateral Raise',cat:'Push',w:'22.5/hand',s1:'15',s2:'15',rpe:'5',notes:'DELOAD: 2 sets only. 22.5/hand same as Week 6.'},
   {date:'5/19/26',day:'MON 🔄DELOAD',ex:'Tricep Rope Pushdown',cat:'Push',w:'44',s1:'15',s2:'15',rpe:'5',notes:'DELOAD: 2 sets only. 44 lbs same as Week 6.'},
-  // TUE May 20 — Lower DELOAD
   {date:'5/20/26',day:'TUE 🔄DELOAD',ex:'Leg Press',cat:'Lower',w:'300',s1:'12',s2:'12',rpe:'6',notes:'DELOAD: 2 sets only. 300 lbs (your next session weight — establish it lightly).'},
   {date:'5/20/26',day:'TUE 🔄DELOAD',ex:'DB Romanian Deadlift',cat:'Lower',w:'55/hand',s1:'12',s2:'12',rpe:'6',notes:'DELOAD: 2 sets only. 55/hand same as Week 6.'},
   {date:'5/20/26',day:'TUE 🔄DELOAD',ex:'Leg Extension',cat:'Lower',w:'80',s1:'12',s2:'12',rpe:'5',notes:'DELOAD: 2 sets only. 80 lbs (reduced for IT band). Slow 3-sec eccentric.'},
   {date:'5/20/26',day:'TUE 🔄DELOAD',ex:'Seated Leg Curl',cat:'Lower',w:'90',s1:'12',s2:'12',rpe:'5',notes:'DELOAD: 2 sets only. 90 lbs same as Week 6.'},
   {date:'5/20/26',day:'TUE 🔄DELOAD',ex:'DB Calf Raise',cat:'Lower',w:'45/hand',s1:'20',s2:'20',rpe:'5',notes:'DELOAD: 2 sets only. 45/hand same as Week 6.'},
-  // THU May 22 — Upper Pull DELOAD
   {date:'5/22/26',day:'THU 🔄DELOAD',ex:'Lat Pulldown',cat:'Pull',w:'121',s1:'12',s2:'12',rpe:'6',notes:'DELOAD: 2 sets only. Start at 121 lbs — L shoulder monitor.'},
   {date:'5/22/26',day:'THU 🔄DELOAD',ex:'Seated Cable Row',cat:'Pull',w:'143',s1:'12',s2:'12',rpe:'6',notes:'DELOAD: 2 sets only. 143 lbs same as Week 6.'},
   {date:'5/22/26',day:'THU 🔄DELOAD',ex:'Chest-Supported Row',cat:'Pull',w:'55/hand',s1:'12',s2:'12',rpe:'6',notes:'DELOAD: 2 sets only. 55/hand same as Week 6.'},
   {date:'5/22/26',day:'THU 🔄DELOAD',ex:'Face Pull',cat:'Pull',w:'55',s1:'15',s2:'15',rpe:'5',notes:'DELOAD: 2 sets only. 55 lbs — L elbow was resolved here, stay at 55.'},
   {date:'5/22/26',day:'THU 🔄DELOAD',ex:'DB Bicep Curl',cat:'Pull',w:'25/hand',s1:'15',s2:'15',rpe:'5',notes:'DELOAD: 2 sets only. 25/hand same as Week 6.'},
-  // FRI May 23 — Full Body DELOAD
   {date:'5/23/26',day:'FRI 🔄DELOAD',ex:'Barbell RDL',cat:'Lower',w:'95',s1:'15',s2:'15',rpe:'5',notes:'DELOAD: 2 sets only. 95 lbs same as Week 6 debut. Feel the pattern, no grinding.'},
   {date:'5/23/26',day:'FRI 🔄DELOAD',ex:'Machine Chest Press',cat:'Push',w:'130',s1:'12',s2:'12',rpe:'5',notes:'DELOAD: 2 sets only. 130 lbs — your Week 6 working weight.'},
   {date:'5/23/26',day:'FRI 🔄DELOAD',ex:'Single-Arm Cable Row',cat:'Pull',w:'60',s1:'12',s2:'12',rpe:'5',notes:'DELOAD: 2 sets only. 60 lbs both sides.'},
   {date:'5/23/26',day:'FRI 🔄DELOAD',ex:'Leg Press (light)',cat:'Lower',w:'200',s1:'20',s2:'20',rpe:'5',notes:'DELOAD: Both sets. 200 lbs conditioning — this one keeps both sets as written.'},
   {date:'5/23/26',day:'FRI 🔄DELOAD',ex:'Plank',cat:'Core',w:'—',s1:'45s',s2:'45s',rpe:'6',notes:'DELOAD: 2 sets only. 45 sec each — you earned these.'},
   {date:'5/23/26',day:'FRI 🔄DELOAD',ex:'Crunch Machine',cat:'Core',w:'165',s1:'20',s2:'20',rpe:'5',notes:'DELOAD: 2 sets only. 165 lbs same as Week 6.'},
-  // ── WEEK 6 SESSIONS ──────────────────────────────────
   {date:'5/15/26',day:'FRI',ex:'Barbell RDL',cat:'Lower',w:'95',s1:'15',s2:'15',s3:'15',rpe:'7',notes:'First barbell session. Hip hinge solid. Next: hold at 95.'},
   {date:'5/15/26',day:'FRI',ex:'Machine Chest Press',cat:'Push',w:'100-145',s1:'12',s2:'12',s3:'10',rpe:'8',notes:'100 too easy, 130 easy, 145×10. Next: start 130, target 145×12.'},
   {date:'5/15/26',day:'FRI',ex:'Single-Arm Cable Row',cat:'Pull',w:'60',s1:'12',s2:'12',s3:'12',rpe:'7',notes:'60 lbs both sides. Left weaker. Hold at 60.'},
@@ -568,6 +567,7 @@ var wLog=JSON.parse(localStorage.getItem('ac_wl')||JSON.stringify([
   {date:'5/11/26',day:'MON',ex:'DB Shoulder Press',cat:'Push',w:'30-25/hand',s1:'8',s2:'12',s3:'10',rpe:'8',notes:'Sequencing fatigue. Start 25/hand next.'},
   {date:'5/11/26',day:'MON',ex:'Cable Lateral Raise',cat:'Push',w:'20-22.5/hand',s1:'15',s2:'15',s3:'15',rpe:'6',notes:'22.5 hit 15×2. Start 22.5 next.'},
   {date:'5/11/26',day:'MON',ex:'Tricep Rope Pushdown',cat:'Push',w:'44',s1:'10',s2:'15',s3:'15',rpe:'8',notes:'44 nailed 15×2. Stay at 44.'}
+
 ]));
 var jLog=JSON.parse(localStorage.getItem('ac_jl')||'[]');
 
